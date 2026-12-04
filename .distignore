@@ -1,0 +1,7 @@
+.git
+.gitignore
+.distignore
+instrucciones.md
+dist
+*.zip
+.DS_Store

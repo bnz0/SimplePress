@@ -1,0 +1,142 @@
+<?php
+/**
+ * Controlador de Configuración del Plugin.
+ *
+ * Gestiona: roles habilitados, configuración de CPTs y widgets del dashboard.
+ *
+ * @package SimplePress\Admin\Controllers
+ */
+
+declare( strict_types=1 );
+
+namespace SimplePress\Admin\Controllers;
+
+use SimplePress\Admin\Services\CptService;
+use SimplePress\Admin\Repositories\OptionsRepository;
+
+/**
+ * Class SettingsController
+ */
+final class SettingsController {
+
+	/**
+	 * Maneja la acción del controlador.
+	 *
+	 * @param string $action Acción a ejecutar.
+	 * @return array<string, mixed> Datos para la vista.
+	 */
+	public function handle( string $action ): array {
+		if ( ! current_user_can( 'manage_options' ) ) {
+			wp_die( esc_html__( 'No tienes permisos para acceder a la configuración.', 'simplepress' ) );
+		}
+
+		$options_repo = new OptionsRepository();
+		$cpt_service  = new CptService( $options_repo );
+
+		if ( $action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' ) {
+			return $this->do_save( $options_repo );
+		}
+
+		return $this->do_show( $options_repo, $cpt_service );
+	}
+
+	/**
+	 * Muestra el formulario de configuración.
+	 */
+	private function do_show( OptionsRepository $options_repo, CptService $cpt_service ): array {
+		// Obtener todos los roles de WordPress.
+		$wp_roles      = wp_roles()->get_names();
+		$enabled_roles = $options_repo->get_enabled_roles();
+
+		// Widgets disponibles del dashboard.
+		$dashboard_widgets = [
+			'greeting' => __( 'Saludo y último acceso', 'simplepress' ),
+			'posts'    => __( 'Publicaciones', 'simplepress' ),
+			'pages'    => __( 'Páginas', 'simplepress' ),
+			'comments' => __( 'Comentarios pendientes', 'simplepress' ),
+			'storage'  => __( 'Espacio utilizado', 'simplepress' ),
+			'updates'  => __( 'Actualizaciones disponibles', 'simplepress' ),
+			'recent'   => __( 'Actividad reciente', 'simplepress' ),
+		];
+
+		$active_widgets = $options_repo->get_dashboard_widgets();
+
+		return [
+			'view'              => 'settings',
+			'page_title'        => __( 'Configuración', 'simplepress' ),
+			'wp_roles'          => $wp_roles,
+			'enabled_roles'     => $enabled_roles,
+			'cpts'              => $cpt_service->get_all_cpts_with_config(),
+			'dashboard_widgets' => $dashboard_widgets,
+			'active_widgets'    => $active_widgets,
+			'notice'            => sanitize_key( $_GET['notice'] ?? '' ),
+		];
+	}
+
+	/**
+	 * Guarda la configuración del plugin.
+	 */
+	private function do_save( OptionsRepository $options_repo ): array {
+		// Verificar nonce.
+		if ( ! check_admin_referer( 'simplepress_save_settings' ) ) {
+			wp_die( esc_html__( 'Solicitud no válida.', 'simplepress' ) );
+		}
+
+		// ── Roles habilitados ──────────────────────────────────────────────
+		$raw_roles    = $_POST['enabled_roles'] ?? [];
+		$all_roles    = array_keys( wp_roles()->get_names() );
+		$saved_roles  = array_filter(
+			(array) $raw_roles,
+			fn( $r ) => in_array( sanitize_key( $r ), $all_roles, true )
+		);
+
+		// Siempre mantener administrator.
+		if ( ! in_array( 'administrator', $saved_roles, true ) ) {
+			$saved_roles[] = 'administrator';
+		}
+
+		$options_repo->set( OptionsRepository::KEY_ENABLED_ROLES, array_values( $saved_roles ) );
+
+		// ── CPT Configuration ─────────────────────────────────────────────
+		$raw_cpts      = $_POST['cpts'] ?? [];
+		$all_cpt_slugs = array_keys( get_post_types( [ 'public' => true, '_builtin' => false ], 'names' ) );
+		$cpt_config    = [];
+
+		foreach ( $all_cpt_slugs as $post_type ) {
+			$cpt_data = $raw_cpts[ $post_type ] ?? [];
+
+			$cpt_config[ $post_type ] = [
+				'enabled' => isset( $cpt_data['enabled'] ) && $cpt_data['enabled'] === '1',
+				'label'   => sanitize_text_field( $cpt_data['label'] ?? '' ),
+				'icon'    => sanitize_key( $cpt_data['icon'] ?? 'bi-collection' ),
+				'color'   => sanitize_hex_color( $cpt_data['color'] ?? '#6366f1' ) ?? '#6366f1',
+				'order'   => (int) ( $cpt_data['order'] ?? 99 ),
+			];
+		}
+
+		$options_repo->set( OptionsRepository::KEY_CPT_CONFIG, $cpt_config );
+
+		// ── Widgets del Dashboard ─────────────────────────────────────────
+		$available_widgets = [ 'greeting', 'posts', 'pages', 'comments', 'storage', 'updates', 'recent' ];
+		$raw_widgets       = $_POST['dashboard_widgets'] ?? [];
+		$saved_widgets     = [];
+
+		foreach ( $available_widgets as $widget ) {
+			$saved_widgets[ $widget ] = isset( $raw_widgets[ $widget ] ) && $raw_widgets[ $widget ] === '1';
+		}
+
+		$options_repo->set( OptionsRepository::KEY_DASHBOARD_WIDGETS, $saved_widgets );
+
+		wp_safe_redirect(
+			add_query_arg(
+				[
+					'page'    => 'simplepress',
+					'section' => 'settings',
+					'notice'  => 'save_success',
+				],
+				admin_url( 'admin.php' )
+			)
+		);
+		exit;
+	}
+}
