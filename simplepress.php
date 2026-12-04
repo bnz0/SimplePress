@@ -3,7 +3,7 @@
  * Plugin Name:       SimplePress Admin
  * Plugin URI:        https://simplepress.app
  * Description:       Una interfaz de administración moderna y minimalista para WordPress, pensada para dueños de negocio.
- * Version:           1.0.1
+ * Version:           1.0.2
  * Requires at least: 6.4
  * Requires PHP:      8.2
  * Author:            SimplePress
@@ -46,7 +46,7 @@ if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 
 // ─── Constantes ──────────────────────────────────────────────────────────────
 
-define( 'SIMPLEPRESS_VERSION', '1.0.1' );
+define( 'SIMPLEPRESS_VERSION', '1.0.2' );
 define( 'SIMPLEPRESS_DIR',      plugin_dir_path( __FILE__ ) );
 define( 'SIMPLEPRESS_URL',      plugin_dir_url( __FILE__ ) );
 define( 'SIMPLEPRESS_BASENAME', plugin_basename( __FILE__ ) );

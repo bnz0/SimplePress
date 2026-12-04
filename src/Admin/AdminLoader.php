@@ -47,6 +47,9 @@ final class AdminLoader {
 		add_action( 'wp_before_admin_bar_render', [ $this, 'maybe_remove_admin_bar' ] );
 		add_action( 'admin_bar_menu',          [ $this, 'add_simplepress_admin_bar_link' ], 999 );
 		add_filter( 'admin_body_class',        [ $this, 'add_body_class' ] );
+
+		// Pantalla de login con el estilo de SimplePress.
+		( new LoginStyler() )->init();
 	}
 
 	// ─── Activación / Desactivación ──────────────────────────────────────────

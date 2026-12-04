@@ -4,7 +4,7 @@ Tags: admin, dashboard, minimalist, ui, simplify, ux
 Requires at least: 6.4
 Tested up to: 6.5
 Requires PHP: 8.2
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -58,6 +58,9 @@ No. SimplePress Admin es completamente independiente del tema de tu sitio web.
 3. Formulario de información del sitio.
 
 == Changelog ==
+
+= 1.0.2 =
+* Nuevo: pantalla de inicio de sesión con el estilo de SimplePress (usa el logo de Info del sitio).
 
 = 1.0.1 =
 * Versión de producción: sincronización de versiones y empaquetado limpio.
