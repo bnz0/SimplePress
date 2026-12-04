@@ -8,6 +8,9 @@
  * @package SimplePanel\Views
  */
 
+// Template file: variables are local to the including method, not true globals.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 defined( 'ABSPATH' ) || exit;
 
 $dashboard = $data['dashboard'];

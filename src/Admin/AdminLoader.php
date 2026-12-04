@@ -348,8 +348,8 @@ final class AdminLoader {
 	 * Procesa los envíos de formularios POST de Simple Panel.
 	 */
 	public function handle_form_submissions(): void {
-		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only checks whether a Simple Panel action was requested; each handler verifies its own nonce before changing anything.
 		if (
+			// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only checks whether a Simple Panel action was requested; each handler verifies its own nonce before changing anything.
 			! isset( $_POST['simple_panel_action'] ) ||
 			! wp_doing_ajax() === false
 		) {

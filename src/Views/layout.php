@@ -12,6 +12,9 @@
  * @package SimplePanel\Views
  */
 
+// Template file: variables are local to the including method, not true globals.
+// phpcs:disable WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedVariableFound
+
 defined( 'ABSPATH' ) || exit;
 
 $view_file = SIMPLE_PANEL_DIR . 'src/Views/' . ( $data['view'] ?? 'dashboard' ) . '.php';
@@ -26,7 +29,7 @@ $logout_url  = wp_logout_url( admin_url( 'admin.php?page=simple-panel' ) );
 $site_name   = get_bloginfo( 'name' );
 
 // Detectar notices de query string.
-$notice = sanitize_key( $_GET['notice'] ?? '' );
+$notice = isset( $_GET['notice'] ) ? sanitize_key( wp_unslash( $_GET['notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only notice flag.
 ?>
 <div class="sp-app" data-theme="light" x-data="{ sidebarOpen: window.innerWidth >= 992 }" x-init="$watch('sidebarOpen', val => document.body.classList.toggle('sp-sidebar-open', val))">
 
@@ -71,7 +74,8 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 					$url = add_query_arg( $args, admin_url( 'admin.php' ) );
 
 					$is_active = $current_section === $item['section'] &&
-						( ! $is_cpt || ( sanitize_key( $_GET['post_type'] ?? '' ) === ( $item['post_type'] ?? '' ) ) );
+						( ! $is_cpt || ( ( isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : '' ) === ( $item['post_type'] ?? '' ) ) // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only menu highlight.
+						 );
 				?>
 				<li class="sp-nav-item" role="listitem">
 					<a

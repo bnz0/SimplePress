@@ -163,7 +163,7 @@ final class PostsController {
 		return match ( $section ) {
 			'posts'  => 'post',
 			'pages'  => 'page',
-			'cpt'    => sanitize_key( $_GET['post_type'] ?? 'post' ),
+			'cpt'    => isset( $_GET['post_type'] ) ? sanitize_key( wp_unslash( $_GET['post_type'] ) ) : 'post', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing parameter.
 			default  => 'post',
 		};
 	}

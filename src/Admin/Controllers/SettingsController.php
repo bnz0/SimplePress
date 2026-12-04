@@ -69,7 +69,7 @@ final class SettingsController {
 			'cpts'              => $cpt_service->get_all_cpts_with_config(),
 			'dashboard_widgets' => $dashboard_widgets,
 			'active_widgets'    => $active_widgets,
-			'notice'            => sanitize_key( $_GET['notice'] ?? '' ),
+			'notice'            => isset( $_GET['notice'] ) ? sanitize_key( wp_unslash( $_GET['notice'] ) ) : '', // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only notice flag.
 		];
 	}
 

@@ -41,7 +41,7 @@ final class SiteInfoController {
 	 * Muestra el formulario de información del sitio.
 	 */
 	private function do_show( SiteInfoService $service ): array {
-		$notice = sanitize_key( $_GET['notice'] ?? '' );
+		$notice = isset( $_GET['notice'] ) ? sanitize_key( wp_unslash( $_GET['notice'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only notice flag.
 
 		return [
 			'view'       => 'site-info',
@@ -55,7 +55,7 @@ final class SiteInfoController {
 	 * Procesa el guardado del formulario.
 	 */
 	private function do_save( SiteInfoService $service ): array {
-		$result = $service->save( $_POST );
+		$result = $service->save( $_POST ); // phpcs:ignore WordPress.Security.NonceVerification.Missing,WordPress.Security.ValidatedSanitizedInput -- Nonce is verified and input sanitized inside SiteInfoService::save().
 
 		$notice = is_wp_error( $result ) ? 'save_error' : 'save_success';
 
