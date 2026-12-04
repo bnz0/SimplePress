@@ -1,5 +1,5 @@
 === Simple Panel – Admin for Business Owners ===
-Contributors: bnz0
+Contributors: bnzo
 Tags: admin, dashboard, minimal, simplify, clients
 Requires at least: 6.4
 Tested up to: 7.1

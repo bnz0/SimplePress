@@ -5,3 +5,4 @@ instrucciones.md
 dist
 *.zip
 .DS_Store
+.wordpress-org
