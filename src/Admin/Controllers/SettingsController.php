@@ -27,7 +27,7 @@ final class SettingsController {
 	 */
 	public function handle( string $action ): array {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'No tienes permisos para acceder a la configuración.', 'simple-panel' ) );
+			wp_die( esc_html__( 'You do not have permission to access the settings.', 'simple-panel' ) );
 		}
 
 		$options_repo = new OptionsRepository();
@@ -50,20 +50,20 @@ final class SettingsController {
 
 		// Widgets disponibles del dashboard.
 		$dashboard_widgets = [
-			'greeting' => __( 'Saludo y último acceso', 'simple-panel' ),
-			'posts'    => __( 'Publicaciones', 'simple-panel' ),
-			'pages'    => __( 'Páginas', 'simple-panel' ),
-			'comments' => __( 'Comentarios pendientes', 'simple-panel' ),
-			'storage'  => __( 'Espacio utilizado', 'simple-panel' ),
-			'updates'  => __( 'Actualizaciones disponibles', 'simple-panel' ),
-			'recent'   => __( 'Actividad reciente', 'simple-panel' ),
+			'greeting' => __( 'Greeting and last login', 'simple-panel' ),
+			'posts'    => __( 'Posts', 'simple-panel' ),
+			'pages'    => __( 'Pages', 'simple-panel' ),
+			'comments' => __( 'Pending comments', 'simple-panel' ),
+			'storage'  => __( 'Storage used', 'simple-panel' ),
+			'updates'  => __( 'Available updates', 'simple-panel' ),
+			'recent'   => __( 'Recent activity', 'simple-panel' ),
 		];
 
 		$active_widgets = $options_repo->get_dashboard_widgets();
 
 		return [
 			'view'              => 'settings',
-			'page_title'        => __( 'Configuración', 'simple-panel' ),
+			'page_title'        => __( 'Settings', 'simple-panel' ),
 			'wp_roles'          => $wp_roles,
 			'enabled_roles'     => $enabled_roles,
 			'cpts'              => $cpt_service->get_all_cpts_with_config(),
@@ -79,7 +79,7 @@ final class SettingsController {
 	private function do_save( OptionsRepository $options_repo ): array {
 		// Verificar nonce.
 		if ( ! check_admin_referer( 'simple_panel_save_settings' ) ) {
-			wp_die( esc_html__( 'Solicitud no válida.', 'simple-panel' ) );
+			wp_die( esc_html__( 'Invalid request.', 'simple-panel' ) );
 		}
 
 		// ── Roles habilitados ──────────────────────────────────────────────

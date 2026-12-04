@@ -26,7 +26,7 @@ $widgets   = $dashboard['widgets'];
 			<?php endif; ?>
 		</div>
 		<div class="sp-greeting-date">
-			<span><?php echo esc_html( date_i18n( 'l, j \d\e F', current_time( 'timestamp' ) ) ); ?></span>
+			<span><?php echo esc_html( date_i18n( _x( 'l, F j', 'dashboard date format', 'simple-panel' ), current_time( 'timestamp' ) ) ); ?></span>
 		</div>
 	</div>
 	<?php endif; ?>
@@ -41,7 +41,7 @@ $widgets   = $dashboard['widgets'];
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['posts_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Publicaciones', 'simple-panel' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Posts', 'simple-panel' ); ?></div>
 			</div>
 			<i class="bi bi-arrow-right sp-metric-arrow" aria-hidden="true"></i>
 		</a>
@@ -54,7 +54,7 @@ $widgets   = $dashboard['widgets'];
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['pages_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Páginas', 'simple-panel' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Pages', 'simple-panel' ); ?></div>
 			</div>
 			<i class="bi bi-arrow-right sp-metric-arrow" aria-hidden="true"></i>
 		</a>
@@ -67,7 +67,7 @@ $widgets   = $dashboard['widgets'];
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['comments_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Comentarios pendientes', 'simple-panel' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Pending comments', 'simple-panel' ); ?></div>
 			</div>
 		</div>
 		<?php endif; ?>
@@ -79,7 +79,7 @@ $widgets   = $dashboard['widgets'];
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['updates_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Actualizaciones disponibles', 'simple-panel' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Available updates', 'simple-panel' ); ?></div>
 			</div>
 		</div>
 		<?php endif; ?>
@@ -98,7 +98,7 @@ $widgets   = $dashboard['widgets'];
 					<span class="sp-metric-limit">/ <?php echo esc_html( $storage['limit_mb'] ); ?> MB</span>
 					<?php endif; ?>
 				</div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Espacio utilizado', 'simple-panel' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Storage used', 'simple-panel' ); ?></div>
 				<?php if ( $storage['limit_mb'] && $storage['percent'] > 0 ) : ?>
 				<div class="sp-storage-bar" role="progressbar" aria-valuenow="<?php echo esc_attr( $storage['percent'] ); ?>" aria-valuemin="0" aria-valuemax="100">
 					<div class="sp-storage-bar__fill" style="width: <?php echo esc_attr( min( 100, $storage['percent'] ) ); ?>%"></div>
@@ -113,7 +113,7 @@ $widgets   = $dashboard['widgets'];
 	<!-- Actividad reciente -->
 	<?php if ( ( $widgets['recent'] ?? true ) && ! empty( $dashboard['recent_activity'] ) ) : ?>
 	<section class="sp-recent-section" aria-labelledby="sp-recent-title">
-		<h2 class="sp-section-title" id="sp-recent-title"><?php esc_html_e( 'Actividad reciente', 'simple-panel' ); ?></h2>
+		<h2 class="sp-section-title" id="sp-recent-title"><?php esc_html_e( 'Recent activity', 'simple-panel' ); ?></h2>
 		<div class="sp-recent-list">
 			<?php foreach ( $dashboard['recent_activity'] as $recent_post ) :
 				$service      = new \SimplePanel\Admin\Services\ContentService( new \SimplePanel\Admin\Repositories\PostRepository() );
@@ -130,7 +130,7 @@ $widgets   = $dashboard['widgets'];
 				</div>
 				<div class="sp-recent-info">
 					<a href="<?php echo esc_url( $editor_url ); ?>" class="sp-recent-title">
-						<?php echo esc_html( $recent_post->post_title ?: __( '(Sin título)', 'simple-panel' ) ); ?>
+						<?php echo esc_html( $recent_post->post_title ?: __( '(No title)', 'simple-panel' ) ); ?>
 					</a>
 					<div class="sp-recent-meta">
 						<span class="sp-badge sp-badge-<?php echo esc_attr( $status_class ); ?>"><?php echo esc_html( $status_label ); ?></span>
@@ -139,7 +139,7 @@ $widgets   = $dashboard['widgets'];
 							<?php
 							printf(
 								/* translators: %s: tiempo relativo */
-								esc_html__( 'hace %s', 'simple-panel' ),
+								esc_html__( '%s ago', 'simple-panel' ),
 								esc_html( $date_diff )
 							);
 							?>
@@ -149,7 +149,7 @@ $widgets   = $dashboard['widgets'];
 				<a
 					href="<?php echo esc_url( $editor_url ); ?>"
 					class="sp-recent-edit"
-					aria-label="<?php printf( esc_attr__( 'Editar: %s', 'simple-panel' ), esc_attr( $recent_post->post_title ) ); ?>"
+					aria-label="<?php printf( esc_attr__( 'Edit: %s', 'simple-panel' ), esc_attr( $recent_post->post_title ) ); ?>"
 				>
 					<i class="bi bi-pencil" aria-hidden="true"></i>
 				</a>

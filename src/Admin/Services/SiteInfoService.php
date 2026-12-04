@@ -42,12 +42,12 @@ final class SiteInfoService {
 	public function save( array $raw_data ): true|\WP_Error {
 		// Verificar nonce.
 		if ( ! wp_verify_nonce( $raw_data['_wpnonce'] ?? '', 'simple_panel_save_site_info' ) ) {
-			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida. Por favor recarga la página.', 'simple-panel' ) );
+			return new \WP_Error( 'invalid_nonce', __( 'Invalid request. Please reload the page.', 'simple-panel' ) );
 		}
 
 		// Verificar capacidad.
 		if ( ! current_user_can( 'manage_options' ) ) {
-			return new \WP_Error( 'forbidden', __( 'No tienes permisos para modificar la información del sitio.', 'simple-panel' ) );
+			return new \WP_Error( 'forbidden', __( 'You do not have permission to edit the site information.', 'simple-panel' ) );
 		}
 
 		// Opciones nativas de WordPress.

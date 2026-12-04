@@ -89,9 +89,9 @@ final class DashboardService {
 		$hour = (int) current_time( 'G' );
 
 		$greeting = match ( true ) {
-			$hour >= 5  && $hour < 12 => __( 'Buenos días', 'simple-panel' ),
-			$hour >= 12 && $hour < 19 => __( 'Buenas tardes', 'simple-panel' ),
-			default                   => __( 'Buenas noches', 'simple-panel' ),
+			$hour >= 5  && $hour < 12 => __( 'Good morning', 'simple-panel' ),
+			$hour >= 12 && $hour < 19 => __( 'Good afternoon', 'simple-panel' ),
+			default                   => __( 'Good evening', 'simple-panel' ),
 		};
 
 		return sprintf( '%s, %s.', $greeting, esc_html( $name ) );
@@ -241,9 +241,9 @@ final class DashboardService {
 		update_user_meta( $user_id, 'simple_panel_last_login', current_time( 'mysql' ) );
 
 		return sprintf(
-			/* translators: %s: fecha relativa */
-			__( 'Último acceso: %s', 'simple-panel' ),
-			human_time_diff( strtotime( $last ), current_time( 'timestamp' ) ) . ' ' . __( 'atrás', 'simple-panel' )
+			/* translators: %s: relative time, e.g. "5 minutes" */
+			__( 'Last login: %s ago', 'simple-panel' ),
+			human_time_diff( strtotime( $last ), current_time( 'timestamp' ) )
 		);
 	}
 }

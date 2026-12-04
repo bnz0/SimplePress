@@ -25,7 +25,7 @@ final class SiteInfoController {
 	 */
 	public function handle( string $action ): array {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'No tienes permisos para acceder a esta sección.', 'simple-panel' ) );
+			wp_die( esc_html__( 'You do not have permission to access this section.', 'simple-panel' ) );
 		}
 
 		$service = new SiteInfoService( new OptionsRepository() );
@@ -45,7 +45,7 @@ final class SiteInfoController {
 
 		return [
 			'view'       => 'site-info',
-			'page_title' => __( 'Información del sitio', 'simple-panel' ),
+			'page_title' => __( 'Site information', 'simple-panel' ),
 			'site_info'  => $service->get(),
 			'notice'     => $notice,
 		];

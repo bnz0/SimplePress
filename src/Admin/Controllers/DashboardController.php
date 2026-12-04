@@ -32,7 +32,7 @@ final class DashboardController {
 
 		return [
 			'view'       => 'dashboard',
-			'page_title' => __( 'Inicio', 'simple-panel' ),
+			'page_title' => __( 'Home', 'simple-panel' ),
 			'dashboard'  => $service->get_dashboard_data(),
 		];
 	}

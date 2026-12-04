@@ -45,10 +45,10 @@ if ( $status !== 'all' ) {
 
 // Estados para el filtro.
 $statuses = [
-	'all'     => __( 'Todos', 'simple-panel' ),
-	'publish' => __( 'Publicados', 'simple-panel' ),
-	'draft'   => __( 'Borradores', 'simple-panel' ),
-	'pending' => __( 'Pendientes', 'simple-panel' ),
+	'all'     => __( 'All', 'simple-panel' ),
+	'publish' => _x( 'Published', 'status filter tab', 'simple-panel' ),
+	'draft'   => __( 'Drafts', 'simple-panel' ),
+	'pending' => _x( 'Pending', 'status filter tab', 'simple-panel' ),
 ];
 ?>
 
@@ -63,7 +63,7 @@ $statuses = [
 			method="get"
 			action="<?php echo esc_url( admin_url( 'admin.php' ) ); ?>"
 			role="search"
-			aria-label="<?php esc_attr_e( 'Buscar contenido', 'simple-panel' ); ?>"
+			aria-label="<?php esc_attr_e( 'Search content', 'simple-panel' ); ?>"
 		>
 			<input type="hidden" name="page" value="simple-panel">
 			<input type="hidden" name="section" value="<?php echo esc_attr( $section ); ?>">
@@ -75,19 +75,19 @@ $statuses = [
 			<?php endif; ?>
 
 			<div class="sp-search-wrapper">
-				<label for="sp-search-input" class="visually-hidden"><?php esc_html_e( 'Buscar', 'simple-panel' ); ?></label>
+				<label for="sp-search-input" class="visually-hidden"><?php esc_html_e( 'Search', 'simple-panel' ); ?></label>
 				<i class="bi bi-search sp-search-icon" aria-hidden="true"></i>
 				<input
 					type="search"
 					id="sp-search-input"
 					name="search"
 					class="sp-search-input"
-					placeholder="<?php esc_attr_e( 'Buscar…', 'simple-panel' ); ?>"
+					placeholder="<?php esc_attr_e( 'Search…', 'simple-panel' ); ?>"
 					value="<?php echo esc_attr( $search ); ?>"
 					autocomplete="off"
 				>
 				<?php if ( $search ) : ?>
-				<a href="<?php echo esc_url( add_query_arg( $base_url_args, admin_url( 'admin.php' ) ) ); ?>" class="sp-search-clear" aria-label="<?php esc_attr_e( 'Limpiar búsqueda', 'simple-panel' ); ?>">
+				<a href="<?php echo esc_url( add_query_arg( $base_url_args, admin_url( 'admin.php' ) ) ); ?>" class="sp-search-clear" aria-label="<?php esc_attr_e( 'Clear search', 'simple-panel' ); ?>">
 					<i class="bi bi-x" aria-hidden="true"></i>
 				</a>
 				<?php endif; ?>
@@ -95,7 +95,7 @@ $statuses = [
 		</form>
 
 		<!-- Filtros por estado -->
-		<div class="sp-status-filters" role="group" aria-label="<?php esc_attr_e( 'Filtrar por estado', 'simple-panel' ); ?>">
+		<div class="sp-status-filters" role="group" aria-label="<?php esc_attr_e( 'Filter by status', 'simple-panel' ); ?>">
 			<?php foreach ( $statuses as $status_key => $status_label ) :
 				$is_active   = $status === $status_key;
 				$filter_args = array_merge( $base_url_args, [ 'status' => $status_key, 'paged' => 1 ] );
@@ -116,8 +116,8 @@ $statuses = [
 		<div class="sp-content-count" aria-live="polite">
 			<?php
 			printf(
-				/* translators: %d: número de elementos */
-				esc_html( _n( '%d elemento', '%d elementos', $total, 'simple-panel' ) ),
+				/* translators: %d: number of items */
+				esc_html( _n( '%d item', '%d items', $total, 'simple-panel' ) ),
 				(int) $total
 			);
 			?>
@@ -137,34 +137,34 @@ $statuses = [
 			if ( $search ) {
 				echo esc_html( sprintf(
 					/* translators: %s: término de búsqueda */
-					__( 'No hay resultados para "%s"', 'simple-panel' ),
+					__( 'No results for "%s"', 'simple-panel' ),
 					$search
 				) );
 			} else {
-				esc_html_e( 'Aún no hay contenido', 'simple-panel' );
+				esc_html_e( 'No content yet', 'simple-panel' );
 			}
 			?>
 		</h2>
 		<p class="sp-empty-desc">
 			<?php
 			if ( $search ) {
-				esc_html_e( 'Prueba con otras palabras o elimina el filtro.', 'simple-panel' );
+				esc_html_e( 'Try different words or remove the filter.', 'simple-panel' );
 			} else {
-				esc_html_e( 'Crea tu primer elemento haciendo clic en el botón "Nuevo".', 'simple-panel' );
+				esc_html_e( 'Create your first item by clicking the "New" button.', 'simple-panel' );
 			}
 			?>
 		</p>
 		<?php if ( $new_url && ! $search ) : ?>
 		<a href="<?php echo esc_url( $new_url ); ?>" class="sp-btn sp-btn-primary">
 			<i class="bi bi-plus-lg" aria-hidden="true"></i>
-			<?php esc_html_e( 'Crear ahora', 'simple-panel' ); ?>
+			<?php esc_html_e( 'Create now', 'simple-panel' ); ?>
 		</a>
 		<?php endif; ?>
 	</div>
 
 	<?php else : ?>
 
-	<div class="sp-cards-grid" role="list" aria-label="<?php esc_attr_e( 'Lista de contenido', 'simple-panel' ); ?>">
+	<div class="sp-cards-grid" role="list" aria-label="<?php esc_attr_e( 'Content list', 'simple-panel' ); ?>">
 
 		<?php foreach ( $posts as $item ) :
 			/** @var \WP_Post $post */
@@ -204,7 +204,7 @@ $statuses = [
 			<div class="sp-card__body">
 				<h3 class="sp-card__title">
 					<a href="<?php echo esc_url( $edit_url ); ?>" class="sp-card__title-link">
-						<?php echo esc_html( $post->post_title ?: __( '(Sin título)', 'simple-panel' ) ); ?>
+						<?php echo esc_html( $post->post_title ?: __( '(No title)', 'simple-panel' ) ); ?>
 					</a>
 				</h3>
 
@@ -230,24 +230,24 @@ $statuses = [
 					id="sp-edit-<?php echo esc_attr( $post->ID ); ?>"
 				>
 					<i class="bi bi-pencil" aria-hidden="true"></i>
-					<?php esc_html_e( 'Editar', 'simple-panel' ); ?>
+					<?php esc_html_e( 'Edit', 'simple-panel' ); ?>
 				</a>
 
 				<a
 					href="<?php echo esc_url( $dup_url ); ?>"
 					class="sp-card-btn sp-card-btn--secondary"
 					id="sp-duplicate-<?php echo esc_attr( $post->ID ); ?>"
-					aria-label="<?php printf( esc_attr__( 'Duplicar: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
+					aria-label="<?php printf( esc_attr__( 'Duplicate: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
 				>
 					<i class="bi bi-copy" aria-hidden="true"></i>
-					<?php esc_html_e( 'Duplicar', 'simple-panel' ); ?>
+					<?php esc_html_e( 'Duplicate', 'simple-panel' ); ?>
 				</a>
 
 				<button
 					type="button"
 					class="sp-card-btn sp-card-btn--danger"
 					id="sp-delete-<?php echo esc_attr( $post->ID ); ?>"
-					aria-label="<?php printf( esc_attr__( 'Eliminar: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
+					aria-label="<?php printf( esc_attr__( 'Delete: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
 					@click="confirmDelete = { id: <?php echo esc_js( $post->ID ); ?>, title: '<?php echo esc_js( $post->post_title ); ?>', url: '<?php echo esc_js( $trash_url ); ?>' }"
 				>
 					<i class="bi bi-trash3" aria-hidden="true"></i>
@@ -261,7 +261,7 @@ $statuses = [
 
 	<!-- Paginación -->
 	<?php if ( $total_pages > 1 ) : ?>
-	<nav class="sp-pagination" aria-label="<?php esc_attr_e( 'Paginación', 'simple-panel' ); ?>">
+	<nav class="sp-pagination" aria-label="<?php esc_attr_e( 'Pagination', 'simple-panel' ); ?>">
 		<ul class="sp-pagination__list" role="list">
 
 			<!-- Anterior -->
@@ -269,7 +269,7 @@ $statuses = [
 				$prev_url = add_query_arg( array_merge( $base_url_args, [ 'paged' => $current - 1 ] ), admin_url( 'admin.php' ) );
 			?>
 			<li>
-				<a href="<?php echo esc_url( $prev_url ); ?>" class="sp-pagination__btn" aria-label="<?php esc_attr_e( 'Página anterior', 'simple-panel' ); ?>">
+				<a href="<?php echo esc_url( $prev_url ); ?>" class="sp-pagination__btn" aria-label="<?php esc_attr_e( 'Previous page', 'simple-panel' ); ?>">
 					<i class="bi bi-chevron-left" aria-hidden="true"></i>
 				</a>
 			</li>
@@ -286,7 +286,7 @@ $statuses = [
 				<a
 					href="<?php echo esc_url( $p_url ); ?>"
 					class="sp-pagination__btn <?php echo $is_cur ? 'sp-pagination__btn--active' : ''; ?>"
-					aria-label="<?php printf( esc_attr__( 'Página %d', 'simple-panel' ), $p ); ?>"
+					aria-label="<?php printf( esc_attr__( 'Page %d', 'simple-panel' ), $p ); ?>"
 					<?php if ( $is_cur ) : ?>aria-current="page"<?php endif; ?>
 				>
 					<?php echo esc_html( $p ); ?>
@@ -299,7 +299,7 @@ $statuses = [
 				$next_url = add_query_arg( array_merge( $base_url_args, [ 'paged' => $current + 1 ] ), admin_url( 'admin.php' ) );
 			?>
 			<li>
-				<a href="<?php echo esc_url( $next_url ); ?>" class="sp-pagination__btn" aria-label="<?php esc_attr_e( 'Página siguiente', 'simple-panel' ); ?>">
+				<a href="<?php echo esc_url( $next_url ); ?>" class="sp-pagination__btn" aria-label="<?php esc_attr_e( 'Next page', 'simple-panel' ); ?>">
 					<i class="bi bi-chevron-right" aria-hidden="true"></i>
 				</a>
 			</li>
@@ -331,15 +331,15 @@ $statuses = [
 			<div class="sp-modal__icon sp-modal__icon--danger" aria-hidden="true">
 				<i class="bi bi-trash3"></i>
 			</div>
-			<h2 class="sp-modal__title"><?php esc_html_e( '¿Eliminar este elemento?', 'simple-panel' ); ?></h2>
-			<p class="sp-modal__desc" x-text="'\"' + (confirmDelete?.title || '<?php esc_attr_e( 'Sin título', 'simple-panel' ); ?>') + '\"' + ' <?php esc_attr_e( 'se moverá a la papelera.', 'simple-panel' ); ?>'"></p>
+			<h2 class="sp-modal__title"><?php esc_html_e( 'Delete this item?', 'simple-panel' ); ?></h2>
+			<p class="sp-modal__desc" x-text="'\"' + (confirmDelete?.title || '<?php esc_attr_e( 'Untitled', 'simple-panel' ); ?>') + '\"' + ' <?php esc_attr_e( 'will be moved to the trash.', 'simple-panel' ); ?>'"></p>
 			<div class="sp-modal__actions">
 				<button
 					type="button"
 					class="sp-btn sp-btn-secondary"
 					@click="confirmDelete = null"
 				>
-					<?php esc_html_e( 'Cancelar', 'simple-panel' ); ?>
+					<?php esc_html_e( 'Cancel', 'simple-panel' ); ?>
 				</button>
 				<a
 					:href="confirmDelete?.url"
@@ -347,7 +347,7 @@ $statuses = [
 					@click="confirmDelete = null"
 				>
 					<i class="bi bi-trash3" aria-hidden="true"></i>
-					<?php esc_html_e( 'Eliminar', 'simple-panel' ); ?>
+					<?php esc_html_e( 'Delete', 'simple-panel' ); ?>
 				</a>
 			</div>
 		</div>

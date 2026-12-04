@@ -81,14 +81,14 @@ final class PostRepository {
 		$original = $this->get_by_id( $post_id );
 
 		if ( ! $original ) {
-			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simple-panel' ) );
+			return new \WP_Error( 'not_found', __( 'Post not found.', 'simple-panel' ) );
 		}
 
 		// Crear copia del post.
 		$new_post_args = [
 			'post_title'   => sprintf(
 				/* translators: %s: Título del post original. */
-				__( 'Copia de %s', 'simple-panel' ),
+				__( 'Copy of %s', 'simple-panel' ),
 				$original->post_title
 			),
 			'post_content' => $original->post_content,
@@ -137,7 +137,7 @@ final class PostRepository {
 		$result = wp_trash_post( $post_id );
 
 		if ( ! $result ) {
-			return new \WP_Error( 'trash_failed', __( 'No se pudo eliminar el elemento.', 'simple-panel' ) );
+			return new \WP_Error( 'trash_failed', __( 'The item could not be deleted.', 'simple-panel' ) );
 		}
 
 		wp_cache_flush_group( self::CACHE_GROUP );

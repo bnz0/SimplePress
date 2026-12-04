@@ -2,8 +2,8 @@
 /**
  * Plugin Name:       Simple Panel – Admin for Business Owners
  * Plugin URI:        https://github.com/bnz0/simple-panel
- * Description:       Una interfaz de administración moderna y minimalista para WordPress, pensada para dueños de negocio.
- * Version:           1.1.0
+ * Description:       A modern, minimal admin interface for WordPress, designed for business owners who just want to edit their content.
+ * Version:           1.2.0
  * Requires at least: 6.4
  * Requires PHP:      8.2
  * Author:            Caligo Taller
@@ -25,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
 		'admin_notices',
 		static function (): void {
 			echo '<div class="notice notice-error"><p>' .
-				esc_html__( 'Simple Panel requiere PHP 8.2 o superior. Por favor actualiza tu servidor.', 'simple-panel' ) .
+				esc_html__( 'Simple Panel requires PHP 8.2 or higher. Please upgrade your server.', 'simple-panel' ) .
 				'</p></div>';
 		}
 	);
@@ -38,7 +38,7 @@ if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 		'admin_notices',
 		static function (): void {
 			echo '<div class="notice notice-error"><p>' .
-				esc_html__( 'Simple Panel requiere WordPress 6.4 o superior.', 'simple-panel' ) .
+				esc_html__( 'Simple Panel requires WordPress 6.4 or higher.', 'simple-panel' ) .
 				'</p></div>';
 		}
 	);
@@ -47,7 +47,7 @@ if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 
 // ─── Constantes ──────────────────────────────────────────────────────────────
 
-define( 'SIMPLE_PANEL_VERSION', '1.1.0' );
+define( 'SIMPLE_PANEL_VERSION', '1.2.0' );
 define( 'SIMPLE_PANEL_DIR',      plugin_dir_path( __FILE__ ) );
 define( 'SIMPLE_PANEL_URL',      plugin_dir_url( __FILE__ ) );
 define( 'SIMPLE_PANEL_BASENAME', plugin_basename( __FILE__ ) );

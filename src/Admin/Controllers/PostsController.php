@@ -80,7 +80,7 @@ final class PostsController {
 
 		return [
 			'view'        => 'content-list',
-			'page_title'  => $pt_object?->labels->name ?? __( 'Contenido', 'simple-panel' ),
+			'page_title'  => $pt_object?->labels->name ?? __( 'Content', 'simple-panel' ),
 			'post_type'   => $post_type,
 			'posts'       => $posts_enriched,
 			'total'       => $result['total'],
@@ -103,7 +103,7 @@ final class PostsController {
 		$nonce     = sanitize_key( $_GET['_wpnonce'] ?? '' );
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'No tienes permisos.', 'simple-panel' ) );
+			wp_die( esc_html__( 'You do not have permission.', 'simple-panel' ) );
 		}
 
 		$result = $service->duplicate( $post_id, $nonce );
@@ -130,7 +130,7 @@ final class PostsController {
 		$nonce     = sanitize_key( $_GET['_wpnonce'] ?? '' );
 
 		if ( ! current_user_can( 'delete_posts' ) ) {
-			wp_die( esc_html__( 'No tienes permisos.', 'simple-panel' ) );
+			wp_die( esc_html__( 'You do not have permission.', 'simple-panel' ) );
 		}
 
 		$result = $service->trash( $post_id, $nonce );

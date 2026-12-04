@@ -200,10 +200,10 @@ final class AdminLoader {
 				'siteUrl' => get_site_url(),
 				'adminUrl' => admin_url(),
 				'i18n'    => [
-					'confirmDelete'   => __( '¿Eliminar este elemento?', 'simple-panel' ),
-					'confirmDuplicate' => __( '¿Duplicar este elemento?', 'simple-panel' ),
-					'saving'          => __( 'Guardando…', 'simple-panel' ),
-					'saved'           => __( 'Guardado correctamente.', 'simple-panel' ),
+					'confirmDelete'   => __( 'Delete this item?', 'simple-panel' ),
+					'confirmDuplicate' => __( 'Duplicate this item?', 'simple-panel' ),
+					'saving'          => __( 'Saving…', 'simple-panel' ),
+					'saved'           => __( 'Saved successfully.', 'simple-panel' ),
 				],
 			]
 		);
@@ -221,7 +221,7 @@ final class AdminLoader {
 
 		// Verificar capacidad mínima.
 		if ( ! current_user_can( 'read' ) ) {
-			wp_die( esc_html__( 'No tienes permisos para acceder a esta página.', 'simple-panel' ) );
+			wp_die( esc_html__( 'You do not have permission to access this page.', 'simple-panel' ) );
 		}
 
 		// Obtener datos del controlador.
@@ -261,17 +261,17 @@ final class AdminLoader {
 		$base = [
 			[
 				'section' => 'dashboard',
-				'label'   => __( 'Inicio', 'simple-panel' ),
+				'label'   => __( 'Home', 'simple-panel' ),
 				'icon'    => 'bi-house',
 			],
 			[
 				'section' => 'posts',
-				'label'   => __( 'Publicaciones', 'simple-panel' ),
+				'label'   => __( 'Posts', 'simple-panel' ),
 				'icon'    => 'bi-file-text',
 			],
 			[
 				'section' => 'pages',
-				'label'   => __( 'Páginas', 'simple-panel' ),
+				'label'   => __( 'Pages', 'simple-panel' ),
 				'icon'    => 'bi-file-earmark',
 			],
 		];
@@ -289,12 +289,12 @@ final class AdminLoader {
 
 		$base[] = [
 			'section' => 'site-info',
-			'label'   => __( 'Info del sitio', 'simple-panel' ),
+			'label'   => __( 'Site info', 'simple-panel' ),
 			'icon'    => 'bi-building',
 		];
 		$base[] = [
 			'section' => 'settings',
-			'label'   => __( 'Configuración', 'simple-panel' ),
+			'label'   => __( 'Settings', 'simple-panel' ),
 			'icon'    => 'bi-gear',
 		];
 
@@ -387,9 +387,9 @@ final class AdminLoader {
 
 		$back_url    = esc_url( admin_url( 'admin.php?page=' . self::PAGE_SLUG . '&section=posts' ) );
 		$plugin_url  = esc_url( SIMPLE_PANEL_URL );
-		$back_label  = esc_js( __( 'Volver a publicaciones', 'simple-panel' ) );
-		$save_label  = esc_js( __( 'Guardar', 'simple-panel' ) );
-		$preview_label = esc_js( __( 'Ver', 'simple-panel' ) );
+		$back_label  = esc_js( __( 'Back to posts', 'simple-panel' ) );
+		$save_label  = esc_js( __( 'Save', 'simple-panel' ) );
+		$preview_label = esc_js( __( 'View', 'simple-panel' ) );
 
 		echo "<script>
 		document.addEventListener('DOMContentLoaded', function() {
@@ -572,7 +572,7 @@ final class AdminLoader {
 				'id'    => 'simple-panel',
 				'title' => '✦ Simple Panel',
 				'href'  => admin_url( 'admin.php?page=' . self::PAGE_SLUG ),
-				'meta'  => [ 'title' => __( 'Ir a Simple Panel', 'simple-panel' ) ],
+				'meta'  => [ 'title' => __( 'Go to Simple Panel', 'simple-panel' ) ],
 			]
 		);
 	}

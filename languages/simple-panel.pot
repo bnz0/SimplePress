@@ -1,0 +1,391 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Simple Panel 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/bnz0/simple-panel/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s ago"
+msgstr ""
+
+msgctxt "dashboard date format"
+msgid "l, F j"
+msgstr ""
+
+msgid "(No title)"
+msgstr ""
+
+msgid "Accent color"
+msgstr ""
+
+msgid "Address"
+msgstr ""
+
+msgid "All"
+msgstr ""
+
+msgid "Available updates"
+msgstr ""
+
+msgid "Back to classic WordPress"
+msgstr ""
+
+msgid "Back to posts"
+msgstr ""
+
+msgid "Basic information"
+msgstr ""
+
+msgid "Bootstrap Icons icon"
+msgstr ""
+
+msgid "Cancel"
+msgstr ""
+
+msgid "Change logo"
+msgstr ""
+
+msgid "Changes saved successfully."
+msgstr ""
+
+msgid "Clear search"
+msgstr ""
+
+msgid "Close menu"
+msgstr ""
+
+msgid "Contact"
+msgstr ""
+
+msgid "Content"
+msgstr ""
+
+msgid "Content list"
+msgstr ""
+
+msgid "Copy of %s"
+msgstr ""
+
+msgid "Create now"
+msgstr ""
+
+msgid "Create your first item by clicking the \"New\" button."
+msgstr ""
+
+msgid "Custom Post Types"
+msgstr ""
+
+msgid "Dashboard widgets"
+msgstr ""
+
+msgid "Delete"
+msgstr ""
+
+msgid "Delete this item?"
+msgstr ""
+
+msgid "Delete: %s"
+msgstr ""
+
+msgid "Description / Tagline"
+msgstr ""
+
+msgid "Dismiss notice"
+msgstr ""
+
+msgid "Display name"
+msgstr ""
+
+msgid "Draft"
+msgstr ""
+
+msgid "Drafts"
+msgstr ""
+
+msgid "Duplicate"
+msgstr ""
+
+msgid "Duplicate this item?"
+msgstr ""
+
+msgid "Duplicate: %s"
+msgstr ""
+
+msgid "Edit"
+msgstr ""
+
+msgid "Edit: %s"
+msgstr ""
+
+msgid "Email"
+msgstr ""
+
+msgid "Enable"
+msgstr ""
+
+msgid "Enable the content types you want to manage from Simple Panel."
+msgstr ""
+
+msgid "Enabled roles"
+msgstr ""
+
+msgid "Error deleting the item."
+msgstr ""
+
+msgid "Error duplicating the item."
+msgstr ""
+
+msgid "Error saving. Please try again."
+msgstr ""
+
+msgid "Filter by status"
+msgstr ""
+
+msgid "Go to Simple Panel"
+msgstr ""
+
+msgid "Good afternoon"
+msgstr ""
+
+msgid "Good evening"
+msgstr ""
+
+msgid "Good morning"
+msgstr ""
+
+msgid "Greeting and last login"
+msgstr ""
+
+msgid "Home"
+msgstr ""
+
+msgid "Invalid request."
+msgstr ""
+
+msgid "Invalid request. Please reload the page."
+msgstr ""
+
+msgid "Item duplicated as a draft."
+msgstr ""
+
+msgid "Item moved to the trash."
+msgstr ""
+
+msgid "Last login: %s ago"
+msgstr ""
+
+msgid "Log out"
+msgstr ""
+
+msgid "Logo preview"
+msgstr ""
+
+msgid "Main menu"
+msgstr ""
+
+msgid "Main navigation"
+msgstr ""
+
+msgid "New"
+msgstr ""
+
+msgid "Next page"
+msgstr ""
+
+msgid "No Custom Post Types were detected on this installation."
+msgstr ""
+
+msgid "No content yet"
+msgstr ""
+
+msgid "No logo"
+msgstr ""
+
+msgid "No results for \"%s\""
+msgstr ""
+
+msgid "Page %d"
+msgstr ""
+
+msgid "Pages"
+msgstr ""
+
+msgid "Pagination"
+msgstr ""
+
+msgid "Pending"
+msgstr ""
+
+msgctxt "status filter tab"
+msgid "Pending"
+msgstr ""
+
+msgid "Pending comments"
+msgstr ""
+
+msgid "Phone"
+msgstr ""
+
+msgid "Post not found."
+msgstr ""
+
+msgid "Posts"
+msgstr ""
+
+msgid "Previous page"
+msgstr ""
+
+msgid "Private"
+msgstr ""
+
+msgid "Published"
+msgstr ""
+
+msgctxt "status filter tab"
+msgid "Published"
+msgstr ""
+
+msgid "Recent activity"
+msgstr ""
+
+msgid "Remove"
+msgstr ""
+
+msgid "Required"
+msgstr ""
+
+msgid "Save"
+msgstr ""
+
+msgid "Save changes"
+msgstr ""
+
+msgid "Save settings"
+msgstr ""
+
+msgid "Saved successfully."
+msgstr ""
+
+msgid "Saving…"
+msgstr ""
+
+msgid "Search"
+msgstr ""
+
+msgid "Search content"
+msgstr ""
+
+msgid "Search…"
+msgstr ""
+
+msgid "Select logo"
+msgstr ""
+
+msgid "Select which cards to show on the Dashboard."
+msgstr ""
+
+msgid "Settings"
+msgstr ""
+
+msgid "Sidebar order"
+msgstr ""
+
+msgid "Simple Panel"
+msgstr ""
+
+msgid "Simple Panel requires PHP 8.2 or higher. Please upgrade your server."
+msgstr ""
+
+msgid "Simple Panel requires WordPress 6.4 or higher."
+msgstr ""
+
+msgid "Site info"
+msgstr ""
+
+msgid "Site information"
+msgstr ""
+
+msgid "Site logo"
+msgstr ""
+
+msgid "Site name"
+msgstr ""
+
+msgid "Social media"
+msgstr ""
+
+msgid "Storage used"
+msgstr ""
+
+msgid "Street, number, city, country"
+msgstr ""
+
+msgid "The item could not be deleted."
+msgstr ""
+
+msgid "The media library is not available."
+msgstr ""
+
+msgid "Toggle menu"
+msgstr ""
+
+msgid "Trash"
+msgstr ""
+
+msgid "Try different words or remove the filter."
+msgstr ""
+
+msgid "Untitled"
+msgstr ""
+
+msgid "Use as logo"
+msgstr ""
+
+msgid "Users with these roles will see Simple Panel instead of the classic WordPress dashboard."
+msgstr ""
+
+msgid "View"
+msgstr ""
+
+msgid "View not found."
+msgstr ""
+
+msgid "View site"
+msgstr ""
+
+msgid "View site in a new tab"
+msgstr ""
+
+msgid "WhatsApp"
+msgstr ""
+
+msgid "You do not have permission to access the settings."
+msgstr ""
+
+msgid "You do not have permission to access this page."
+msgstr ""
+
+msgid "You do not have permission to access this section."
+msgstr ""
+
+msgid "You do not have permission to delete this item."
+msgstr ""
+
+msgid "You do not have permission to duplicate this item."
+msgstr ""
+
+msgid "You do not have permission to edit the site information."
+msgstr ""
+
+msgid "You do not have permission."
+msgstr ""
+
+msgid "will be moved to the trash."
+msgstr ""
+
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] ""
+msgstr[1] ""

@@ -57,17 +57,17 @@ final class ContentService {
 	 */
 	public function duplicate( int $post_id, string $nonce ): int|\WP_Error {
 		if ( ! wp_verify_nonce( $nonce, 'simple_panel_duplicate_' . $post_id ) ) {
-			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida.', 'simple-panel' ) );
+			return new \WP_Error( 'invalid_nonce', __( 'Invalid request.', 'simple-panel' ) );
 		}
 
 		$post = $this->post_repo->get_by_id( $post_id );
 		if ( ! $post ) {
-			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simple-panel' ) );
+			return new \WP_Error( 'not_found', __( 'Post not found.', 'simple-panel' ) );
 		}
 
 		$cap = get_post_type_object( $post->post_type )?->cap->create_posts ?? 'edit_posts';
 		if ( ! current_user_can( $cap ) ) {
-			return new \WP_Error( 'forbidden', __( 'No tienes permisos para duplicar este elemento.', 'simple-panel' ) );
+			return new \WP_Error( 'forbidden', __( 'You do not have permission to duplicate this item.', 'simple-panel' ) );
 		}
 
 		/**
@@ -101,17 +101,17 @@ final class ContentService {
 	 */
 	public function trash( int $post_id, string $nonce ): bool|\WP_Error {
 		if ( ! wp_verify_nonce( $nonce, 'simple_panel_trash_' . $post_id ) ) {
-			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida.', 'simple-panel' ) );
+			return new \WP_Error( 'invalid_nonce', __( 'Invalid request.', 'simple-panel' ) );
 		}
 
 		$post = $this->post_repo->get_by_id( $post_id );
 		if ( ! $post ) {
-			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simple-panel' ) );
+			return new \WP_Error( 'not_found', __( 'Post not found.', 'simple-panel' ) );
 		}
 
 		$cap = get_post_type_object( $post->post_type )?->cap->delete_posts ?? 'delete_posts';
 		if ( ! current_user_can( $cap, $post_id ) ) {
-			return new \WP_Error( 'forbidden', __( 'No tienes permisos para eliminar este elemento.', 'simple-panel' ) );
+			return new \WP_Error( 'forbidden', __( 'You do not have permission to delete this item.', 'simple-panel' ) );
 		}
 
 		/**
@@ -147,11 +147,11 @@ final class ContentService {
 	 */
 	public function get_status_label( string $status ): string {
 		return match ( $status ) {
-			'publish' => __( 'Publicado', 'simple-panel' ),
-			'draft'   => __( 'Borrador', 'simple-panel' ),
-			'pending' => __( 'Pendiente', 'simple-panel' ),
-			'private' => __( 'Privado', 'simple-panel' ),
-			'trash'   => __( 'Papelera', 'simple-panel' ),
+			'publish' => __( 'Published', 'simple-panel' ),
+			'draft'   => __( 'Draft', 'simple-panel' ),
+			'pending' => __( 'Pending', 'simple-panel' ),
+			'private' => __( 'Private', 'simple-panel' ),
+			'trash'   => __( 'Trash', 'simple-panel' ),
 			default   => ucfirst( $status ),
 		};
 	}

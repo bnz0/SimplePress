@@ -1,0 +1,392 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Simple Panel 1.1.0\n"
+"Report-Msgid-Bugs-To: https://github.com/bnz0/simple-panel/issues\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Language: es_AR\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%s ago"
+msgstr "hace %s"
+
+msgctxt "dashboard date format"
+msgid "l, F j"
+msgstr "l, j \\d\\e F"
+
+msgid "(No title)"
+msgstr "(Sin título)"
+
+msgid "Accent color"
+msgstr "Color de acento"
+
+msgid "Address"
+msgstr "Dirección"
+
+msgid "All"
+msgstr "Todos"
+
+msgid "Available updates"
+msgstr "Actualizaciones disponibles"
+
+msgid "Back to classic WordPress"
+msgstr "Volver a WordPress Clásico"
+
+msgid "Back to posts"
+msgstr "Volver a publicaciones"
+
+msgid "Basic information"
+msgstr "Información básica"
+
+msgid "Bootstrap Icons icon"
+msgstr "Ícono Bootstrap Icons"
+
+msgid "Cancel"
+msgstr "Cancelar"
+
+msgid "Change logo"
+msgstr "Cambiar logo"
+
+msgid "Changes saved successfully."
+msgstr "Cambios guardados correctamente."
+
+msgid "Clear search"
+msgstr "Limpiar búsqueda"
+
+msgid "Close menu"
+msgstr "Cerrar menú"
+
+msgid "Contact"
+msgstr "Contacto"
+
+msgid "Content"
+msgstr "Contenido"
+
+msgid "Content list"
+msgstr "Lista de contenido"
+
+msgid "Copy of %s"
+msgstr "Copia de %s"
+
+msgid "Create now"
+msgstr "Crear ahora"
+
+msgid "Create your first item by clicking the \"New\" button."
+msgstr "Crea tu primer elemento haciendo clic en el botón \"Nuevo\"."
+
+msgid "Custom Post Types"
+msgstr "Custom Post Types"
+
+msgid "Dashboard widgets"
+msgstr "Widgets del Dashboard"
+
+msgid "Delete"
+msgstr "Eliminar"
+
+msgid "Delete this item?"
+msgstr "¿Eliminar este elemento?"
+
+msgid "Delete: %s"
+msgstr "Eliminar: %s"
+
+msgid "Description / Tagline"
+msgstr "Descripción / Slogan"
+
+msgid "Dismiss notice"
+msgstr "Cerrar notificación"
+
+msgid "Display name"
+msgstr "Nombre visible"
+
+msgid "Draft"
+msgstr "Borrador"
+
+msgid "Drafts"
+msgstr "Borradores"
+
+msgid "Duplicate"
+msgstr "Duplicar"
+
+msgid "Duplicate this item?"
+msgstr "¿Duplicar este elemento?"
+
+msgid "Duplicate: %s"
+msgstr "Duplicar: %s"
+
+msgid "Edit"
+msgstr "Editar"
+
+msgid "Edit: %s"
+msgstr "Editar: %s"
+
+msgid "Email"
+msgstr "Correo electrónico"
+
+msgid "Enable"
+msgstr "Habilitar"
+
+msgid "Enable the content types you want to manage from Simple Panel."
+msgstr "Habilita los tipos de contenido que deseas gestionar desde Simple Panel."
+
+msgid "Enabled roles"
+msgstr "Roles habilitados"
+
+msgid "Error deleting the item."
+msgstr "Error al eliminar el elemento."
+
+msgid "Error duplicating the item."
+msgstr "Error al duplicar el elemento."
+
+msgid "Error saving. Please try again."
+msgstr "Error al guardar. Por favor inténtalo nuevamente."
+
+msgid "Filter by status"
+msgstr "Filtrar por estado"
+
+msgid "Go to Simple Panel"
+msgstr "Ir a Simple Panel"
+
+msgid "Good afternoon"
+msgstr "Buenas tardes"
+
+msgid "Good evening"
+msgstr "Buenas noches"
+
+msgid "Good morning"
+msgstr "Buenos días"
+
+msgid "Greeting and last login"
+msgstr "Saludo y último acceso"
+
+msgid "Home"
+msgstr "Inicio"
+
+msgid "Invalid request."
+msgstr "Solicitud no válida."
+
+msgid "Invalid request. Please reload the page."
+msgstr "Solicitud no válida. Por favor recarga la página."
+
+msgid "Item duplicated as a draft."
+msgstr "Elemento duplicado como borrador."
+
+msgid "Item moved to the trash."
+msgstr "Elemento enviado a la papelera."
+
+msgid "Last login: %s ago"
+msgstr "Último acceso: hace %s"
+
+msgid "Log out"
+msgstr "Cerrar sesión"
+
+msgid "Logo preview"
+msgstr "Vista previa del logo"
+
+msgid "Main menu"
+msgstr "Menú principal"
+
+msgid "Main navigation"
+msgstr "Navegación principal"
+
+msgid "New"
+msgstr "Nuevo"
+
+msgid "Next page"
+msgstr "Página siguiente"
+
+msgid "No Custom Post Types were detected on this installation."
+msgstr "No se detectaron Custom Post Types en esta instalación."
+
+msgid "No content yet"
+msgstr "Aún no hay contenido"
+
+msgid "No logo"
+msgstr "Sin logo"
+
+msgid "No results for \"%s\""
+msgstr "No hay resultados para \"%s\""
+
+msgid "Page %d"
+msgstr "Página %d"
+
+msgid "Pages"
+msgstr "Páginas"
+
+msgid "Pagination"
+msgstr "Paginación"
+
+msgid "Pending"
+msgstr "Pendiente"
+
+msgctxt "status filter tab"
+msgid "Pending"
+msgstr "Pendientes"
+
+msgid "Pending comments"
+msgstr "Comentarios pendientes"
+
+msgid "Phone"
+msgstr "Teléfono"
+
+msgid "Post not found."
+msgstr "Post no encontrado."
+
+msgid "Posts"
+msgstr "Publicaciones"
+
+msgid "Previous page"
+msgstr "Página anterior"
+
+msgid "Private"
+msgstr "Privado"
+
+msgid "Published"
+msgstr "Publicado"
+
+msgctxt "status filter tab"
+msgid "Published"
+msgstr "Publicados"
+
+msgid "Recent activity"
+msgstr "Actividad reciente"
+
+msgid "Remove"
+msgstr "Quitar"
+
+msgid "Required"
+msgstr "Obligatorio"
+
+msgid "Save"
+msgstr "Guardar"
+
+msgid "Save changes"
+msgstr "Guardar cambios"
+
+msgid "Save settings"
+msgstr "Guardar configuración"
+
+msgid "Saved successfully."
+msgstr "Guardado correctamente."
+
+msgid "Saving…"
+msgstr "Guardando…"
+
+msgid "Search"
+msgstr "Buscar"
+
+msgid "Search content"
+msgstr "Buscar contenido"
+
+msgid "Search…"
+msgstr "Buscar…"
+
+msgid "Select logo"
+msgstr "Seleccionar logo"
+
+msgid "Select which cards to show on the Dashboard."
+msgstr "Selecciona qué tarjetas mostrar en el Dashboard."
+
+msgid "Settings"
+msgstr "Configuración"
+
+msgid "Sidebar order"
+msgstr "Orden en sidebar"
+
+msgid "Simple Panel"
+msgstr "Simple Panel"
+
+msgid "Simple Panel requires PHP 8.2 or higher. Please upgrade your server."
+msgstr "Simple Panel requiere PHP 8.2 o superior. Por favor actualiza tu servidor."
+
+msgid "Simple Panel requires WordPress 6.4 or higher."
+msgstr "Simple Panel requiere WordPress 6.4 o superior."
+
+msgid "Site info"
+msgstr "Info del sitio"
+
+msgid "Site information"
+msgstr "Información del sitio"
+
+msgid "Site logo"
+msgstr "Logo del sitio"
+
+msgid "Site name"
+msgstr "Nombre del sitio"
+
+msgid "Social media"
+msgstr "Redes sociales"
+
+msgid "Storage used"
+msgstr "Espacio utilizado"
+
+msgid "Street, number, city, country"
+msgstr "Calle, número, ciudad, país"
+
+msgid "The item could not be deleted."
+msgstr "No se pudo eliminar el elemento."
+
+msgid "The media library is not available."
+msgstr "La biblioteca de medios no está disponible."
+
+msgid "Toggle menu"
+msgstr "Alternar menú"
+
+msgid "Trash"
+msgstr "Papelera"
+
+msgid "Try different words or remove the filter."
+msgstr "Prueba con otras palabras o elimina el filtro."
+
+msgid "Untitled"
+msgstr "Sin título"
+
+msgid "Use as logo"
+msgstr "Usar como logo"
+
+msgid "Users with these roles will see Simple Panel instead of the classic WordPress dashboard."
+msgstr "Los usuarios con estos roles verán Simple Panel en lugar del panel clásico de WordPress."
+
+msgid "View"
+msgstr "Ver"
+
+msgid "View not found."
+msgstr "Vista no encontrada."
+
+msgid "View site"
+msgstr "Ver el sitio"
+
+msgid "View site in a new tab"
+msgstr "Ver el sitio en una nueva pestaña"
+
+msgid "WhatsApp"
+msgstr "WhatsApp"
+
+msgid "You do not have permission to access the settings."
+msgstr "No tienes permisos para acceder a la configuración."
+
+msgid "You do not have permission to access this page."
+msgstr "No tienes permisos para acceder a esta página."
+
+msgid "You do not have permission to access this section."
+msgstr "No tienes permisos para acceder a esta sección."
+
+msgid "You do not have permission to delete this item."
+msgstr "No tienes permisos para eliminar este elemento."
+
+msgid "You do not have permission to duplicate this item."
+msgstr "No tienes permisos para duplicar este elemento."
+
+msgid "You do not have permission to edit the site information."
+msgstr "No tienes permisos para modificar la información del sitio."
+
+msgid "You do not have permission."
+msgstr "No tienes permisos."
+
+msgid "will be moved to the trash."
+msgstr "se moverá a la papelera."
+
+msgid "%d item"
+msgid_plural "%d items"
+msgstr[0] "%d elemento"
+msgstr[1] "%d elementos"
