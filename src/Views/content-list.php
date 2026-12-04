@@ -237,7 +237,7 @@ $statuses = [
 					href="<?php echo esc_url( $dup_url ); ?>"
 					class="sp-card-btn sp-card-btn--secondary"
 					id="sp-duplicate-<?php echo esc_attr( $post->ID ); ?>"
-					aria-label="<?php printf( esc_attr__( 'Duplicate: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
+					aria-label="<?php /* translators: %s: item title */ printf( esc_attr__( 'Duplicate: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
 				>
 					<i class="bi bi-copy" aria-hidden="true"></i>
 					<?php esc_html_e( 'Duplicate', 'simple-panel' ); ?>
@@ -247,7 +247,7 @@ $statuses = [
 					type="button"
 					class="sp-card-btn sp-card-btn--danger"
 					id="sp-delete-<?php echo esc_attr( $post->ID ); ?>"
-					aria-label="<?php printf( esc_attr__( 'Delete: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
+					aria-label="<?php /* translators: %s: item title */ printf( esc_attr__( 'Delete: %s', 'simple-panel' ), esc_attr( $post->post_title ) ); ?>"
 					@click="confirmDelete = { id: <?php echo esc_js( $post->ID ); ?>, title: '<?php echo esc_js( $post->post_title ); ?>', url: '<?php echo esc_js( $trash_url ); ?>' }"
 				>
 					<i class="bi bi-trash3" aria-hidden="true"></i>
@@ -286,7 +286,7 @@ $statuses = [
 				<a
 					href="<?php echo esc_url( $p_url ); ?>"
 					class="sp-pagination__btn <?php echo $is_cur ? 'sp-pagination__btn--active' : ''; ?>"
-					aria-label="<?php printf( esc_attr__( 'Page %d', 'simple-panel' ), $p ); ?>"
+					aria-label="<?php /* translators: %d: page number */ printf( esc_attr__( 'Page %d', 'simple-panel' ), absint( $p ) ); ?>"
 					<?php if ( $is_cur ) : ?>aria-current="page"<?php endif; ?>
 				>
 					<?php echo esc_html( $p ); ?>

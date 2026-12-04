@@ -4,7 +4,7 @@ Tags: admin, dashboard, minimal, simplify, clients
 Requires at least: 6.4
 Tested up to: 7.1
 Requires PHP: 8.2
-Stable tag: 1.2.0
+Stable tag: 1.2.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -81,6 +81,10 @@ Simple Panel does not collect data, does not use cookies and does not send infor
 
 == Changelog ==
 
+= 1.2.1 =
+* Security hardening: unslash and sanitize all request input, document nonce handling, escape remaining output.
+* Added translators comments for strings with placeholders.
+
 = 1.2.0 =
 * The plugin interface is now written in English, with Spanish translations included (es_ES, es_CL, es_MX, es_AR).
 * Readme and plugin description rewritten in English.
@@ -100,5 +104,5 @@ Simple Panel does not collect data, does not use cookies and does not send infor
 
 == Upgrade Notice ==
 
-= 1.2.0 =
-Interface now in English with bundled Spanish translations. Your settings are kept.
+= 1.2.1 =
+Security hardening of request handling. Recommended update.

@@ -33,7 +33,7 @@ final class SettingsController {
 		$options_repo = new OptionsRepository();
 		$cpt_service  = new CptService( $options_repo );
 
-		if ( $action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' ) {
+		if ( $action === 'save' && isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) {
 			return $this->do_save( $options_repo );
 		}
 
@@ -83,7 +83,8 @@ final class SettingsController {
 		}
 
 		// ── Roles habilitados ──────────────────────────────────────────────
-		$raw_roles    = $_POST['enabled_roles'] ?? [];
+		// Nonce verified above with check_admin_referer(); values are sanitized below.
+		$raw_roles    = isset( $_POST['enabled_roles'] ) ? map_deep( wp_unslash( $_POST['enabled_roles'] ), 'sanitize_key' ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by map_deep().
 		$all_roles    = array_keys( wp_roles()->get_names() );
 		$saved_roles  = array_filter(
 			(array) $raw_roles,
@@ -98,7 +99,7 @@ final class SettingsController {
 		$options_repo->set( OptionsRepository::KEY_ENABLED_ROLES, array_values( $saved_roles ) );
 
 		// ── CPT Configuration ─────────────────────────────────────────────
-		$raw_cpts      = $_POST['cpts'] ?? [];
+		$raw_cpts      = isset( $_POST['cpts'] ) ? map_deep( wp_unslash( $_POST['cpts'] ), 'sanitize_text_field' ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by map_deep().
 		$all_cpt_slugs = array_keys( get_post_types( [ 'public' => true, '_builtin' => false ], 'names' ) );
 		$cpt_config    = [];
 
@@ -118,7 +119,7 @@ final class SettingsController {
 
 		// ── Widgets del Dashboard ─────────────────────────────────────────
 		$available_widgets = [ 'greeting', 'posts', 'pages', 'comments', 'storage', 'updates', 'recent' ];
-		$raw_widgets       = $_POST['dashboard_widgets'] ?? [];
+		$raw_widgets       = isset( $_POST['dashboard_widgets'] ) ? map_deep( wp_unslash( $_POST['dashboard_widgets'] ), 'sanitize_text_field' ) : []; // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- Sanitized by map_deep().
 		$saved_widgets     = [];
 
 		foreach ( $available_widgets as $widget ) {

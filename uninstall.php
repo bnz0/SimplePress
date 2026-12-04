@@ -14,7 +14,7 @@ declare( strict_types=1 );
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 // Opciones registradas por Simple Panel.
-$options = [
+$simple_panel_options = [
 	'simple_panel_enabled_roles',
 	'simple_panel_enabled_cpts',
 	'simple_panel_cpt_config',
@@ -31,10 +31,10 @@ $options = [
 	'simple_panel_social_tiktok',
 ];
 
-foreach ( $options as $option ) {
-	delete_option( $option );
+foreach ( $simple_panel_options as $simple_panel_option ) {
+	delete_option( $simple_panel_option );
 	// Opciones heredadas de versiones anteriores.
-	delete_option( str_replace( 'simple_panel_', 'simplepress_', $option ) );
+	delete_option( str_replace( 'simple_panel_', 'simplepress_', $simple_panel_option ) );
 }
 
 delete_option( 'simple_panel_migrated' );

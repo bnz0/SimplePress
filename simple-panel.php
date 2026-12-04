@@ -3,7 +3,7 @@
  * Plugin Name:       Simple Panel – Admin for Business Owners
  * Plugin URI:        https://github.com/bnz0/simple-panel
  * Description:       A modern, minimal admin interface for WordPress, designed for business owners who just want to edit their content.
- * Version:           1.2.0
+ * Version:           1.2.1
  * Requires at least: 6.4
  * Requires PHP:      8.2
  * Author:            Caligo Taller
@@ -47,7 +47,7 @@ if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 
 // ─── Constantes ──────────────────────────────────────────────────────────────
 
-define( 'SIMPLE_PANEL_VERSION', '1.2.0' );
+define( 'SIMPLE_PANEL_VERSION', '1.2.1' );
 define( 'SIMPLE_PANEL_DIR',      plugin_dir_path( __FILE__ ) );
 define( 'SIMPLE_PANEL_URL',      plugin_dir_url( __FILE__ ) );
 define( 'SIMPLE_PANEL_BASENAME', plugin_basename( __FILE__ ) );
@@ -122,6 +122,7 @@ add_action(
 add_action(
 	'plugins_loaded',
 	static function (): void {
+		// phpcs:ignore PluginCheck.CodeAnalysis.DiscouragedFunctions.load_plugin_textdomainFound -- Bundled Spanish translations are loaded explicitly so they work on sites that do not use WordPress.org language packs.
 		load_plugin_textdomain(
 			'simple-panel',
 			false,

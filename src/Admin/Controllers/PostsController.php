@@ -43,11 +43,13 @@ final class PostsController {
 	 * Construye datos para la vista de lista.
 	 */
 	private function do_list( ContentService $service ): array {
-		$section   = sanitize_key( $_GET['section']   ?? 'posts' );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- Read-only list filters; no state is changed.
+		$section   = sanitize_key( wp_unslash( $_GET['section'] ?? 'posts' ) );
 		$post_type = $this->resolve_post_type( $section );
-		$page      = max( 1, (int) ( $_GET['paged']  ?? 1 ) );
-		$search    = sanitize_text_field( $_GET['search'] ?? '' );
-		$status    = sanitize_key( $_GET['status'] ?? 'all' );
+		$page      = max( 1, absint( wp_unslash( $_GET['paged'] ?? 1 ) ) );
+		$search    = sanitize_text_field( wp_unslash( $_GET['search'] ?? '' ) );
+		$status    = sanitize_key( wp_unslash( $_GET['status'] ?? 'all' ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		$result = $service->get_list( $post_type, $page, $search, $status );
 
@@ -97,10 +99,12 @@ final class PostsController {
 	 * Ejecuta la duplicación de un post y redirige.
 	 */
 	private function do_duplicate( ContentService $service ): array {
-		$post_id   = (int) ( $_GET['post_id'] ?? 0 );
-		$section   = sanitize_key( $_GET['section'] ?? 'posts' );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- The nonce is read here and verified in ContentService before any change.
+		$post_id   = absint( wp_unslash( $_GET['post_id'] ?? 0 ) );
+		$section   = sanitize_key( wp_unslash( $_GET['section'] ?? 'posts' ) );
 		$post_type = $this->resolve_post_type( $section );
-		$nonce     = sanitize_key( $_GET['_wpnonce'] ?? '' );
+		$nonce     = sanitize_key( wp_unslash( $_GET['_wpnonce'] ?? '' ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
 			wp_die( esc_html__( 'You do not have permission.', 'simple-panel' ) );
@@ -125,9 +129,11 @@ final class PostsController {
 	 * Ejecuta el envío a papelera y redirige.
 	 */
 	private function do_trash( ContentService $service ): array {
-		$post_id   = (int) ( $_GET['post_id'] ?? 0 );
-		$section   = sanitize_key( $_GET['section'] ?? 'posts' );
-		$nonce     = sanitize_key( $_GET['_wpnonce'] ?? '' );
+		// phpcs:disable WordPress.Security.NonceVerification.Recommended -- The nonce is read here and verified in ContentService before any change.
+		$post_id   = absint( wp_unslash( $_GET['post_id'] ?? 0 ) );
+		$section   = sanitize_key( wp_unslash( $_GET['section'] ?? 'posts' ) );
+		$nonce     = sanitize_key( wp_unslash( $_GET['_wpnonce'] ?? '' ) );
+		// phpcs:enable WordPress.Security.NonceVerification.Recommended
 
 		if ( ! current_user_can( 'delete_posts' ) ) {
 			wp_die( esc_html__( 'You do not have permission.', 'simple-panel' ) );

@@ -170,7 +170,8 @@ final class AdminLoader {
 		);
 
 		// Chart.js — solo en dashboard.
-		$section = sanitize_key( $_GET['section'] ?? 'dashboard' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing/filter parameter; no state is changed.
+		$section = sanitize_key( wp_unslash( $_GET['section'] ?? 'dashboard' ) );
 		if ( $section === 'dashboard' || $section === '' ) {
 			wp_enqueue_script(
 				'simple-panel-chartjs',
@@ -216,8 +217,10 @@ final class AdminLoader {
 	 * Actúa como front-controller enrutando a cada sección.
 	 */
 	public function render_page(): void {
-		$section = sanitize_key( $_GET['section'] ?? 'dashboard' );
-		$action  = sanitize_key( $_GET['action']  ?? 'list' );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing/filter parameter; no state is changed.
+		$section = sanitize_key( wp_unslash( $_GET['section'] ?? 'dashboard' ) );
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing/filter parameter; no state is changed.
+		$action  = sanitize_key( wp_unslash( $_GET['action'] ?? 'list' ) );
 
 		// Verificar capacidad mínima.
 		if ( ! current_user_can( 'read' ) ) {
@@ -332,6 +335,7 @@ final class AdminLoader {
 		global $pagenow;
 
 		// Redirigir index.php al dashboard de Simple Panel, a menos que se solicite el clásico.
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing/filter parameter; no state is changed.
 		if ( $pagenow === 'index.php' && ! isset( $_GET['sp_classic'] ) ) {
 			wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE_SLUG ) );
 			exit;
@@ -344,6 +348,7 @@ final class AdminLoader {
 	 * Procesa los envíos de formularios POST de Simple Panel.
 	 */
 	public function handle_form_submissions(): void {
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- Only checks whether a Simple Panel action was requested; each handler verifies its own nonce before changing anything.
 		if (
 			! isset( $_POST['simple_panel_action'] ) ||
 			! wp_doing_ajax() === false
@@ -351,7 +356,8 @@ final class AdminLoader {
 			return;
 		}
 
-		$action = sanitize_key( $_POST['simple_panel_action'] );
+		// phpcs:ignore WordPress.Security.NonceVerification.Missing -- See above: nonces are verified inside each handler.
+		$action = sanitize_key( wp_unslash( $_POST['simple_panel_action'] ) );
 
 		// Despachar al controlador correspondiente.
 		match ( $action ) {
@@ -391,6 +397,7 @@ final class AdminLoader {
 		$save_label  = esc_js( __( 'Save', 'simple-panel' ) );
 		$preview_label = esc_js( __( 'View', 'simple-panel' ) );
 
+		// phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- Every interpolated value is escaped above with esc_url() / esc_js(); the rest is static markup.
 		echo "<script>
 		document.addEventListener('DOMContentLoaded', function() {
 			// Inyectar barra de navegación de Simple Panel.
@@ -527,7 +534,8 @@ final class AdminLoader {
 		global $pagenow;
 
 		// Solo afecta en las páginas de Simple Panel o en post.php con overlay.
-		$is_sp_page     = isset( $_GET['page'] ) && $_GET['page'] === self::PAGE_SLUG;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing/filter parameter; no state is changed.
+		$is_sp_page     = isset( $_GET['page'] ) && self::PAGE_SLUG === sanitize_key( wp_unslash( $_GET['page'] ) );
 		$is_editor_page = $this->is_simple_panel_editor_page();
 
 		if ( ! $is_sp_page && ! $is_editor_page ) {
@@ -544,7 +552,8 @@ final class AdminLoader {
 	 * @return string
 	 */
 	public function add_body_class( string $classes ): string {
-		$is_sp_page = isset( $_GET['page'] ) && $_GET['page'] === self::PAGE_SLUG;
+		// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- Read-only routing/filter parameter; no state is changed.
+		$is_sp_page = isset( $_GET['page'] ) && self::PAGE_SLUG === sanitize_key( wp_unslash( $_GET['page'] ) );
 		if ( $is_sp_page ) {
 			$classes .= ' sp-body';
 		}

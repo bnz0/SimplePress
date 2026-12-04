@@ -30,7 +30,7 @@ final class SiteInfoController {
 
 		$service = new SiteInfoService( new OptionsRepository() );
 
-		if ( $action === 'save' && $_SERVER['REQUEST_METHOD'] === 'POST' ) {
+		if ( $action === 'save' && isset( $_SERVER['REQUEST_METHOD'] ) && 'POST' === sanitize_text_field( wp_unslash( $_SERVER['REQUEST_METHOD'] ) ) ) {
 			return $this->do_save( $service );
 		}
 

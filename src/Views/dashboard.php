@@ -149,7 +149,7 @@ $widgets   = $dashboard['widgets'];
 				<a
 					href="<?php echo esc_url( $editor_url ); ?>"
 					class="sp-recent-edit"
-					aria-label="<?php printf( esc_attr__( 'Edit: %s', 'simple-panel' ), esc_attr( $recent_post->post_title ) ); ?>"
+					aria-label="<?php /* translators: %s: item title */ printf( esc_attr__( 'Edit: %s', 'simple-panel' ), esc_attr( $recent_post->post_title ) ); ?>"
 				>
 					<i class="bi bi-pencil" aria-hidden="true"></i>
 				</a>
