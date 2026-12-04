@@ -1,5 +1,5 @@
 /**
- * SimplePress Admin — JavaScript
+ * Simple Panel — JavaScript
  *
  * Funcionalidades:
  * - Sincronización del sidebar con Alpine.js
@@ -11,7 +11,7 @@
  * Stack: Vanilla JS + Alpine.js (ya cargado vía enqueue).
  * Sin jQuery. Sin frameworks.
  *
- * @package SimplePress
+ * @package SimplePanel
  */
 
 'use strict';
@@ -20,11 +20,11 @@
 
 document.addEventListener( 'DOMContentLoaded', function () {
 
-	SimplePress.init();
+	SimplePanel.init();
 
 } );
 
-const SimplePress = {
+const SimplePanel = {
 
 	init() {
 		this.initNotices();
@@ -165,19 +165,19 @@ const SimplePress = {
 	 * @returns {Promise<any>}
 	 */
 	async ajax( action, data = {} ) {
-		if ( ! window.SimplePressData ) {
-			throw new Error( 'SimplePressData no está definido.' );
+		if ( ! window.SimplePanelData ) {
+			throw new Error( 'SimplePanelData no está definido.' );
 		}
 
 		const formData = new FormData();
 		formData.append( 'action', action );
-		formData.append( 'nonce', SimplePressData.nonce );
+		formData.append( 'nonce', SimplePanelData.nonce );
 
 		Object.entries( data ).forEach( ( [ key, value ] ) => {
 			formData.append( key, value );
 		} );
 
-		const response = await fetch( SimplePressData.ajaxUrl, {
+		const response = await fetch( SimplePanelData.ajaxUrl, {
 			method: 'POST',
 			body: formData,
 		} );

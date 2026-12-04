@@ -4,14 +4,14 @@
  *
  * Detecta, filtra y gestiona la configuración de CPTs públicos de WordPress.
  *
- * @package SimplePress\Admin\Services
+ * @package SimplePanel\Admin\Services
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Services;
+namespace SimplePanel\Admin\Services;
 
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class CptService
@@ -47,7 +47,7 @@ final class CptService {
 	}
 
 	/**
-	 * Retorna solo los CPTs habilitados en la configuración de SimplePress,
+	 * Retorna solo los CPTs habilitados en la configuración de Simple Panel,
 	 * con su configuración personalizada (label, icon, color, order).
 	 *
 	 * @return array<string, array{label: string, icon: string, color: string, order: int}>
@@ -77,11 +77,11 @@ final class CptService {
 		uasort( $enabled, fn( $a, $b ) => $a['order'] <=> $b['order'] );
 
 		/**
-		 * Filtro para modificar los CPTs visibles en SimplePress.
+		 * Filtro para modificar los CPTs visibles en Simple Panel.
 		 *
 		 * @param array $enabled CPTs habilitados (post_type => config).
 		 */
-		return apply_filters( 'simplepress_visible_cpts', $enabled );
+		return apply_filters( 'simple_panel_visible_cpts', $enabled );
 	}
 
 	/**

@@ -1,19 +1,19 @@
 <?php
 /**
- * Personaliza la pantalla de inicio de sesión (wp-login.php) con el estilo de SimplePress.
+ * Personaliza la pantalla de inicio de sesión (wp-login.php) con el estilo de Simple Panel.
  *
- * - Usa el logo configurado en "Info del sitio" (o el ícono de SimplePress si no hay).
+ * - Usa el logo configurado en "Info del sitio" (o el ícono de Simple Panel si no hay).
  * - El logo enlaza al sitio y su texto alternativo es el nombre del sitio.
  * - Solo toca la apariencia: no cambia el flujo de autenticación.
  *
- * @package SimplePress\Admin
+ * @package SimplePanel\Admin
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin;
+namespace SimplePanel\Admin;
 
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class LoginStyler
@@ -33,9 +33,10 @@ final class LoginStyler {
 	 * Imprime el CSS del login.
 	 */
 	public function print_styles(): void {
+		wp_enqueue_style( 'simple-panel-fonts', SIMPLE_PANEL_URL . 'assets/vendor/fonts/fonts.css', [], SIMPLE_PANEL_VERSION );
 		$logo_url = $this->get_logo_url();
 
-		// Ícono de SimplePress como respaldo si el sitio no tiene logo.
+		// Ícono de Simple Panel como respaldo si el sitio no tiene logo.
 		$fallback = 'data:image/svg+xml;base64,' . base64_encode(
 			'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="#2a4a48" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>'
 		);
@@ -43,7 +44,6 @@ final class LoginStyler {
 		$logo = '' !== $logo_url ? esc_url_raw( $logo_url ) : $fallback;
 
 		$css = '
-		@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Playfair+Display:wght@600;700&display=swap");
 		:root,body.login{--wp-admin-theme-color:hsl(178 37% 17%);--wp-admin-theme-color-darker-10:hsl(178 37% 12%);--wp-admin-theme-color-darker-20:hsl(178 37% 9%);--spl-primary:hsl(178 37% 17%);--spl-primary-hover:hsl(178 37% 12%);--spl-bg:hsl(145 25% 95%);--spl-border:hsl(145 15% 86%);--spl-text:hsl(178 40% 15%);--spl-muted:hsl(178 20% 40%)}
 		body.login{background:var(--spl-bg);font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--spl-text)}
 		body.login #login h1 a{background-image:url("' . $logo . '");background-size:contain;background-position:center;background-repeat:no-repeat;width:100%;max-width:220px;height:84px;margin:0 auto 24px}
@@ -63,7 +63,7 @@ final class LoginStyler {
 		';
 
 		// Minificar espacios sobrantes.
-		echo '<style id="simplepress-login">' . preg_replace( '/\s+/', ' ', $css ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS estático; URL escapada arriba.
+		echo '<style id="simple-panel-login">' . preg_replace( '/\s+/', ' ', $css ) . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- CSS estático; URL escapada arriba.
 	}
 
 	/**

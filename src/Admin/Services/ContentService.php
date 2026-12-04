@@ -5,14 +5,14 @@
  * Orquesta el CRUD de posts, páginas y CPTs.
  * Delega las consultas de base de datos al PostRepository.
  *
- * @package SimplePress\Admin\Services
+ * @package SimplePanel\Admin\Services
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Services;
+namespace SimplePanel\Admin\Services;
 
-use SimplePress\Admin\Repositories\PostRepository;
+use SimplePanel\Admin\Repositories\PostRepository;
 
 /**
  * Class ContentService
@@ -56,18 +56,18 @@ final class ContentService {
 	 * @return int|\WP_Error ID del nuevo post o error.
 	 */
 	public function duplicate( int $post_id, string $nonce ): int|\WP_Error {
-		if ( ! wp_verify_nonce( $nonce, 'simplepress_duplicate_' . $post_id ) ) {
-			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida.', 'simplepress' ) );
+		if ( ! wp_verify_nonce( $nonce, 'simple_panel_duplicate_' . $post_id ) ) {
+			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida.', 'simple-panel' ) );
 		}
 
 		$post = $this->post_repo->get_by_id( $post_id );
 		if ( ! $post ) {
-			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simplepress' ) );
+			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simple-panel' ) );
 		}
 
 		$cap = get_post_type_object( $post->post_type )?->cap->create_posts ?? 'edit_posts';
 		if ( ! current_user_can( $cap ) ) {
-			return new \WP_Error( 'forbidden', __( 'No tienes permisos para duplicar este elemento.', 'simplepress' ) );
+			return new \WP_Error( 'forbidden', __( 'No tienes permisos para duplicar este elemento.', 'simple-panel' ) );
 		}
 
 		/**
@@ -75,7 +75,7 @@ final class ContentService {
 		 *
 		 * @param int $post_id ID del post original.
 		 */
-		do_action( 'simplepress_before_duplicate_post', $post_id );
+		do_action( 'simple_panel_before_duplicate_post', $post_id );
 
 		$new_id = $this->post_repo->duplicate( $post_id );
 
@@ -86,7 +86,7 @@ final class ContentService {
 			 * @param int $new_id    ID del post duplicado.
 			 * @param int $post_id   ID del post original.
 			 */
-			do_action( 'simplepress_after_duplicate_post', $new_id, $post_id );
+			do_action( 'simple_panel_after_duplicate_post', $new_id, $post_id );
 		}
 
 		return $new_id;
@@ -100,18 +100,18 @@ final class ContentService {
 	 * @return bool|\WP_Error
 	 */
 	public function trash( int $post_id, string $nonce ): bool|\WP_Error {
-		if ( ! wp_verify_nonce( $nonce, 'simplepress_trash_' . $post_id ) ) {
-			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida.', 'simplepress' ) );
+		if ( ! wp_verify_nonce( $nonce, 'simple_panel_trash_' . $post_id ) ) {
+			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida.', 'simple-panel' ) );
 		}
 
 		$post = $this->post_repo->get_by_id( $post_id );
 		if ( ! $post ) {
-			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simplepress' ) );
+			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simple-panel' ) );
 		}
 
 		$cap = get_post_type_object( $post->post_type )?->cap->delete_posts ?? 'delete_posts';
 		if ( ! current_user_can( $cap, $post_id ) ) {
-			return new \WP_Error( 'forbidden', __( 'No tienes permisos para eliminar este elemento.', 'simplepress' ) );
+			return new \WP_Error( 'forbidden', __( 'No tienes permisos para eliminar este elemento.', 'simple-panel' ) );
 		}
 
 		/**
@@ -119,7 +119,7 @@ final class ContentService {
 		 *
 		 * @param int $post_id ID del post.
 		 */
-		do_action( 'simplepress_before_trash_post', $post_id );
+		do_action( 'simple_panel_before_trash_post', $post_id );
 
 		return $this->post_repo->trash( $post_id );
 	}
@@ -133,10 +133,10 @@ final class ContentService {
 	 */
 	public function get_editor_url( int $post_id = 0, string $post_type = 'post' ): string {
 		if ( $post_id > 0 ) {
-			return admin_url( "post.php?post={$post_id}&action=edit&simplepress=1" );
+			return admin_url( "post.php?post={$post_id}&action=edit&simple-panel=1" );
 		}
 
-		return admin_url( "post-new.php?post_type={$post_type}&simplepress=1" );
+		return admin_url( "post-new.php?post_type={$post_type}&simple-panel=1" );
 	}
 
 	/**
@@ -147,11 +147,11 @@ final class ContentService {
 	 */
 	public function get_status_label( string $status ): string {
 		return match ( $status ) {
-			'publish' => __( 'Publicado', 'simplepress' ),
-			'draft'   => __( 'Borrador', 'simplepress' ),
-			'pending' => __( 'Pendiente', 'simplepress' ),
-			'private' => __( 'Privado', 'simplepress' ),
-			'trash'   => __( 'Papelera', 'simplepress' ),
+			'publish' => __( 'Publicado', 'simple-panel' ),
+			'draft'   => __( 'Borrador', 'simple-panel' ),
+			'pending' => __( 'Pendiente', 'simple-panel' ),
+			'private' => __( 'Privado', 'simple-panel' ),
+			'trash'   => __( 'Papelera', 'simple-panel' ),
 			default   => ucfirst( $status ),
 		};
 	}

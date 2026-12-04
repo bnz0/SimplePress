@@ -4,16 +4,16 @@
  *
  * Gestiona la lectura y escritura de datos del sitio:
  * - Nombre, descripción, email (Settings API nativa de WordPress)
- * - Logo, teléfono, WhatsApp, dirección, redes sociales (opciones de SimplePress)
+ * - Logo, teléfono, WhatsApp, dirección, redes sociales (opciones de Simple Panel)
  *
- * @package SimplePress\Admin\Services
+ * @package SimplePanel\Admin\Services
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Services;
+namespace SimplePanel\Admin\Services;
 
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class SiteInfoService
@@ -41,13 +41,13 @@ final class SiteInfoService {
 	 */
 	public function save( array $raw_data ): true|\WP_Error {
 		// Verificar nonce.
-		if ( ! wp_verify_nonce( $raw_data['_wpnonce'] ?? '', 'simplepress_save_site_info' ) ) {
-			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida. Por favor recarga la página.', 'simplepress' ) );
+		if ( ! wp_verify_nonce( $raw_data['_wpnonce'] ?? '', 'simple_panel_save_site_info' ) ) {
+			return new \WP_Error( 'invalid_nonce', __( 'Solicitud no válida. Por favor recarga la página.', 'simple-panel' ) );
 		}
 
 		// Verificar capacidad.
 		if ( ! current_user_can( 'manage_options' ) ) {
-			return new \WP_Error( 'forbidden', __( 'No tienes permisos para modificar la información del sitio.', 'simplepress' ) );
+			return new \WP_Error( 'forbidden', __( 'No tienes permisos para modificar la información del sitio.', 'simple-panel' ) );
 		}
 
 		// Opciones nativas de WordPress.
@@ -55,7 +55,7 @@ final class SiteInfoService {
 		update_option( 'blogdescription', sanitize_text_field( $raw_data['blogdescription'] ?? '' ) );
 		update_option( 'admin_email',     sanitize_email( $raw_data['admin_email']          ?? '' ) );
 
-		// Opciones de SimplePress.
+		// Opciones de Simple Panel.
 		$sp_fields = [
 			'logo_id'   => OptionsRepository::KEY_SITE_LOGO,
 			'phone'     => OptionsRepository::KEY_SITE_PHONE,
@@ -87,7 +87,7 @@ final class SiteInfoService {
 		 *
 		 * @param array $raw_data Datos originales del formulario (ya sanitizados internamente).
 		 */
-		do_action( 'simplepress_after_save_site_info', $raw_data );
+		do_action( 'simple_panel_after_save_site_info', $raw_data );
 
 		return true;
 	}

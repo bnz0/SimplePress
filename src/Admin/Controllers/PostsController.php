@@ -4,17 +4,17 @@
  *
  * Gestiona el listado de contenidos, duplicación y eliminación.
  * La edición redirige al editor Gutenberg nativo de WordPress
- * con el overlay de SimplePress inyectado por AdminLoader.
+ * con el overlay de Simple Panel inyectado por AdminLoader.
  *
- * @package SimplePress\Admin\Controllers
+ * @package SimplePanel\Admin\Controllers
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Controllers;
+namespace SimplePanel\Admin\Controllers;
 
-use SimplePress\Admin\Services\ContentService;
-use SimplePress\Admin\Repositories\PostRepository;
+use SimplePanel\Admin\Services\ContentService;
+use SimplePanel\Admin\Repositories\PostRepository;
 
 /**
  * Class PostsController
@@ -80,7 +80,7 @@ final class PostsController {
 
 		return [
 			'view'        => 'content-list',
-			'page_title'  => $pt_object?->labels->name ?? __( 'Contenido', 'simplepress' ),
+			'page_title'  => $pt_object?->labels->name ?? __( 'Contenido', 'simple-panel' ),
 			'post_type'   => $post_type,
 			'posts'       => $posts_enriched,
 			'total'       => $result['total'],
@@ -103,14 +103,14 @@ final class PostsController {
 		$nonce     = sanitize_key( $_GET['_wpnonce'] ?? '' );
 
 		if ( ! current_user_can( 'edit_posts' ) ) {
-			wp_die( esc_html__( 'No tienes permisos.', 'simplepress' ) );
+			wp_die( esc_html__( 'No tienes permisos.', 'simple-panel' ) );
 		}
 
 		$result = $service->duplicate( $post_id, $nonce );
 
 		$redirect_url = add_query_arg(
 			[
-				'page'    => 'simplepress',
+				'page'    => 'simple-panel',
 				'section' => $section,
 				'notice'  => is_wp_error( $result ) ? 'duplicate_error' : 'duplicate_success',
 			],
@@ -130,14 +130,14 @@ final class PostsController {
 		$nonce     = sanitize_key( $_GET['_wpnonce'] ?? '' );
 
 		if ( ! current_user_can( 'delete_posts' ) ) {
-			wp_die( esc_html__( 'No tienes permisos.', 'simplepress' ) );
+			wp_die( esc_html__( 'No tienes permisos.', 'simple-panel' ) );
 		}
 
 		$result = $service->trash( $post_id, $nonce );
 
 		$redirect_url = add_query_arg(
 			[
-				'page'    => 'simplepress',
+				'page'    => 'simple-panel',
 				'section' => $section,
 				'notice'  => is_wp_error( $result ) ? 'trash_error' : 'trash_success',
 			],
@@ -173,7 +173,7 @@ final class PostsController {
 		};
 
 		$args = [
-			'page'    => 'simplepress',
+			'page'    => 'simple-panel',
 			'section' => $section,
 			'action'  => $action,
 			'post_id' => $post_id,
@@ -185,7 +185,7 @@ final class PostsController {
 
 		return wp_nonce_url(
 			add_query_arg( $args, admin_url( 'admin.php' ) ),
-			"simplepress_{$action}_{$post_id}"
+			"simple_panel_{$action}_{$post_id}"
 		);
 	}
 }

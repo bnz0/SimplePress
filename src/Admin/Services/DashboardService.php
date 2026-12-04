@@ -4,15 +4,15 @@
  *
  * Recopila todas las métricas y datos necesarios para la pantalla de inicio.
  *
- * @package SimplePress\Admin\Services
+ * @package SimplePanel\Admin\Services
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Services;
+namespace SimplePanel\Admin\Services;
 
-use SimplePress\Admin\Repositories\PostRepository;
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Repositories\PostRepository;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class DashboardService
@@ -38,7 +38,7 @@ final class DashboardService {
 		 *
 		 * @param array $widgets Configuración de widgets (key => bool).
 		 */
-		$widgets = apply_filters( 'simplepress_dashboard_widgets', $widgets );
+		$widgets = apply_filters( 'simple_panel_dashboard_widgets', $widgets );
 
 		$data = [
 			'widgets'  => $widgets,
@@ -89,9 +89,9 @@ final class DashboardService {
 		$hour = (int) current_time( 'G' );
 
 		$greeting = match ( true ) {
-			$hour >= 5  && $hour < 12 => __( 'Buenos días', 'simplepress' ),
-			$hour >= 12 && $hour < 19 => __( 'Buenas tardes', 'simplepress' ),
-			default                   => __( 'Buenas noches', 'simplepress' ),
+			$hour >= 5  && $hour < 12 => __( 'Buenos días', 'simple-panel' ),
+			$hour >= 12 && $hour < 19 => __( 'Buenas tardes', 'simple-panel' ),
+			default                   => __( 'Buenas noches', 'simple-panel' ),
 		};
 
 		return sprintf( '%s, %s.', $greeting, esc_html( $name ) );
@@ -104,7 +104,7 @@ final class DashboardService {
 	 */
 	private function get_pending_comments_count(): int {
 		$cache_key = 'pending_comments';
-		$cached    = wp_cache_get( $cache_key, 'simplepress' );
+		$cached    = wp_cache_get( $cache_key, 'simple-panel' );
 
 		if ( $cached !== false ) {
 			return (int) $cached;
@@ -113,7 +113,7 @@ final class DashboardService {
 		$counts = wp_count_comments();
 		$count  = isset( $counts->moderated ) ? (int) $counts->moderated : 0;
 
-		wp_cache_set( $cache_key, $count, 'simplepress', 5 * MINUTE_IN_SECONDS );
+		wp_cache_set( $cache_key, $count, 'simple-panel', 5 * MINUTE_IN_SECONDS );
 
 		return $count;
 	}
@@ -125,7 +125,7 @@ final class DashboardService {
 	 */
 	private function get_storage_info(): array {
 		$cache_key = 'storage_info';
-		$cached    = wp_cache_get( $cache_key, 'simplepress' );
+		$cached    = wp_cache_get( $cache_key, 'simple-panel' );
 
 		if ( $cached !== false ) {
 			return $cached;
@@ -148,7 +148,7 @@ final class DashboardService {
 			$info['percent']  = $limit_mb > 0 ? round( ( $used_mb / $limit_mb ) * 100, 1 ) : 0.0;
 		}
 
-		wp_cache_set( $cache_key, $info, 'simplepress', 15 * MINUTE_IN_SECONDS );
+		wp_cache_set( $cache_key, $info, 'simple-panel', 15 * MINUTE_IN_SECONDS );
 
 		return $info;
 	}
@@ -186,7 +186,7 @@ final class DashboardService {
 	 */
 	private function get_updates_count(): int {
 		$cache_key = 'updates_count';
-		$cached    = wp_cache_get( $cache_key, 'simplepress' );
+		$cached    = wp_cache_get( $cache_key, 'simple-panel' );
 
 		if ( $cached !== false ) {
 			return (int) $cached;
@@ -217,7 +217,7 @@ final class DashboardService {
 			}
 		}
 
-		wp_cache_set( $cache_key, $count, 'simplepress', 30 * MINUTE_IN_SECONDS );
+		wp_cache_set( $cache_key, $count, 'simple-panel', 30 * MINUTE_IN_SECONDS );
 
 		return $count;
 	}
@@ -229,21 +229,21 @@ final class DashboardService {
 	 * @return string Fecha formateada o cadena vacía.
 	 */
 	private function get_last_login( int $user_id ): string {
-		$last = get_user_meta( $user_id, 'simplepress_last_login', true );
+		$last = get_user_meta( $user_id, 'simple_panel_last_login', true );
 
 		if ( ! $last ) {
 			// Guardar el acceso actual para la próxima vez.
-			update_user_meta( $user_id, 'simplepress_last_login', current_time( 'mysql' ) );
+			update_user_meta( $user_id, 'simple_panel_last_login', current_time( 'mysql' ) );
 			return '';
 		}
 
 		// Actualizar para la próxima visita.
-		update_user_meta( $user_id, 'simplepress_last_login', current_time( 'mysql' ) );
+		update_user_meta( $user_id, 'simple_panel_last_login', current_time( 'mysql' ) );
 
 		return sprintf(
 			/* translators: %s: fecha relativa */
-			__( 'Último acceso: %s', 'simplepress' ),
-			human_time_diff( strtotime( $last ), current_time( 'timestamp' ) ) . ' ' . __( 'atrás', 'simplepress' )
+			__( 'Último acceso: %s', 'simple-panel' ),
+			human_time_diff( strtotime( $last ), current_time( 'timestamp' ) ) . ' ' . __( 'atrás', 'simple-panel' )
 		);
 	}
 }

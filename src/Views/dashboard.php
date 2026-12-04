@@ -5,7 +5,7 @@
  * Variables disponibles (del DashboardController):
  * @var array $data['dashboard'] Datos del DashboardService.
  *
- * @package SimplePress\Views
+ * @package SimplePanel\Views
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -35,26 +35,26 @@ $widgets   = $dashboard['widgets'];
 	<div class="sp-metrics-grid">
 
 		<?php if ( $widgets['posts'] ?? true ) : ?>
-		<a href="<?php echo esc_url( add_query_arg( [ 'page' => 'simplepress', 'section' => 'posts' ], admin_url( 'admin.php' ) ) ); ?>" class="sp-metric-card sp-metric-card--blue" id="sp-metric-posts">
+		<a href="<?php echo esc_url( add_query_arg( [ 'page' => 'simple-panel', 'section' => 'posts' ], admin_url( 'admin.php' ) ) ); ?>" class="sp-metric-card sp-metric-card--blue" id="sp-metric-posts">
 			<div class="sp-metric-icon">
 				<i class="bi bi-file-text" aria-hidden="true"></i>
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['posts_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Publicaciones', 'simplepress' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Publicaciones', 'simple-panel' ); ?></div>
 			</div>
 			<i class="bi bi-arrow-right sp-metric-arrow" aria-hidden="true"></i>
 		</a>
 		<?php endif; ?>
 
 		<?php if ( $widgets['pages'] ?? true ) : ?>
-		<a href="<?php echo esc_url( add_query_arg( [ 'page' => 'simplepress', 'section' => 'pages' ], admin_url( 'admin.php' ) ) ); ?>" class="sp-metric-card sp-metric-card--purple" id="sp-metric-pages">
+		<a href="<?php echo esc_url( add_query_arg( [ 'page' => 'simple-panel', 'section' => 'pages' ], admin_url( 'admin.php' ) ) ); ?>" class="sp-metric-card sp-metric-card--purple" id="sp-metric-pages">
 			<div class="sp-metric-icon">
 				<i class="bi bi-file-earmark" aria-hidden="true"></i>
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['pages_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Páginas', 'simplepress' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Páginas', 'simple-panel' ); ?></div>
 			</div>
 			<i class="bi bi-arrow-right sp-metric-arrow" aria-hidden="true"></i>
 		</a>
@@ -67,7 +67,7 @@ $widgets   = $dashboard['widgets'];
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['comments_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Comentarios pendientes', 'simplepress' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Comentarios pendientes', 'simple-panel' ); ?></div>
 			</div>
 		</div>
 		<?php endif; ?>
@@ -79,7 +79,7 @@ $widgets   = $dashboard['widgets'];
 			</div>
 			<div class="sp-metric-body">
 				<div class="sp-metric-number"><?php echo esc_html( number_format_i18n( $dashboard['updates_count'] ?? 0 ) ); ?></div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Actualizaciones disponibles', 'simplepress' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Actualizaciones disponibles', 'simple-panel' ); ?></div>
 			</div>
 		</div>
 		<?php endif; ?>
@@ -98,7 +98,7 @@ $widgets   = $dashboard['widgets'];
 					<span class="sp-metric-limit">/ <?php echo esc_html( $storage['limit_mb'] ); ?> MB</span>
 					<?php endif; ?>
 				</div>
-				<div class="sp-metric-label"><?php esc_html_e( 'Espacio utilizado', 'simplepress' ); ?></div>
+				<div class="sp-metric-label"><?php esc_html_e( 'Espacio utilizado', 'simple-panel' ); ?></div>
 				<?php if ( $storage['limit_mb'] && $storage['percent'] > 0 ) : ?>
 				<div class="sp-storage-bar" role="progressbar" aria-valuenow="<?php echo esc_attr( $storage['percent'] ); ?>" aria-valuemin="0" aria-valuemax="100">
 					<div class="sp-storage-bar__fill" style="width: <?php echo esc_attr( min( 100, $storage['percent'] ) ); ?>%"></div>
@@ -113,10 +113,10 @@ $widgets   = $dashboard['widgets'];
 	<!-- Actividad reciente -->
 	<?php if ( ( $widgets['recent'] ?? true ) && ! empty( $dashboard['recent_activity'] ) ) : ?>
 	<section class="sp-recent-section" aria-labelledby="sp-recent-title">
-		<h2 class="sp-section-title" id="sp-recent-title"><?php esc_html_e( 'Actividad reciente', 'simplepress' ); ?></h2>
+		<h2 class="sp-section-title" id="sp-recent-title"><?php esc_html_e( 'Actividad reciente', 'simple-panel' ); ?></h2>
 		<div class="sp-recent-list">
 			<?php foreach ( $dashboard['recent_activity'] as $recent_post ) :
-				$service      = new \SimplePress\Admin\Services\ContentService( new \SimplePress\Admin\Repositories\PostRepository() );
+				$service      = new \SimplePanel\Admin\Services\ContentService( new \SimplePanel\Admin\Repositories\PostRepository() );
 				$editor_url   = $service->get_editor_url( $recent_post->ID );
 				$status_label = $service->get_status_label( $recent_post->post_status );
 				$status_class = $service->get_status_class( $recent_post->post_status );
@@ -130,7 +130,7 @@ $widgets   = $dashboard['widgets'];
 				</div>
 				<div class="sp-recent-info">
 					<a href="<?php echo esc_url( $editor_url ); ?>" class="sp-recent-title">
-						<?php echo esc_html( $recent_post->post_title ?: __( '(Sin título)', 'simplepress' ) ); ?>
+						<?php echo esc_html( $recent_post->post_title ?: __( '(Sin título)', 'simple-panel' ) ); ?>
 					</a>
 					<div class="sp-recent-meta">
 						<span class="sp-badge sp-badge-<?php echo esc_attr( $status_class ); ?>"><?php echo esc_html( $status_label ); ?></span>
@@ -139,7 +139,7 @@ $widgets   = $dashboard['widgets'];
 							<?php
 							printf(
 								/* translators: %s: tiempo relativo */
-								esc_html__( 'hace %s', 'simplepress' ),
+								esc_html__( 'hace %s', 'simple-panel' ),
 								esc_html( $date_diff )
 							);
 							?>
@@ -149,7 +149,7 @@ $widgets   = $dashboard['widgets'];
 				<a
 					href="<?php echo esc_url( $editor_url ); ?>"
 					class="sp-recent-edit"
-					aria-label="<?php printf( esc_attr__( 'Editar: %s', 'simplepress' ), esc_attr( $recent_post->post_title ) ); ?>"
+					aria-label="<?php printf( esc_attr__( 'Editar: %s', 'simple-panel' ), esc_attr( $recent_post->post_title ) ); ?>"
 				>
 					<i class="bi bi-pencil" aria-hidden="true"></i>
 				</a>

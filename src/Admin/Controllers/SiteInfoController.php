@@ -2,15 +2,15 @@
 /**
  * Controlador de Información General del Sitio.
  *
- * @package SimplePress\Admin\Controllers
+ * @package SimplePanel\Admin\Controllers
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Controllers;
+namespace SimplePanel\Admin\Controllers;
 
-use SimplePress\Admin\Services\SiteInfoService;
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Services\SiteInfoService;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class SiteInfoController
@@ -25,7 +25,7 @@ final class SiteInfoController {
 	 */
 	public function handle( string $action ): array {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'No tienes permisos para acceder a esta sección.', 'simplepress' ) );
+			wp_die( esc_html__( 'No tienes permisos para acceder a esta sección.', 'simple-panel' ) );
 		}
 
 		$service = new SiteInfoService( new OptionsRepository() );
@@ -45,7 +45,7 @@ final class SiteInfoController {
 
 		return [
 			'view'       => 'site-info',
-			'page_title' => __( 'Información del sitio', 'simplepress' ),
+			'page_title' => __( 'Información del sitio', 'simple-panel' ),
 			'site_info'  => $service->get(),
 			'notice'     => $notice,
 		];
@@ -62,7 +62,7 @@ final class SiteInfoController {
 		wp_safe_redirect(
 			add_query_arg(
 				[
-					'page'    => 'simplepress',
+					'page'    => 'simple-panel',
 					'section' => 'site-info',
 					'notice'  => $notice,
 				],

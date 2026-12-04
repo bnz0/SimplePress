@@ -1,41 +1,41 @@
 <?php
 /**
- * Repositorio de opciones de SimplePress.
+ * Repositorio de opciones de Simple Panel.
  *
  * Abstrae la lectura y escritura de opciones de WordPress,
  * centraliza los nombres de las keys y aplica caché.
  *
- * @package SimplePress\Admin\Repositories
+ * @package SimplePanel\Admin\Repositories
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Repositories;
+namespace SimplePanel\Admin\Repositories;
 
 /**
  * Class OptionsRepository
  */
 final class OptionsRepository {
 
-	private const CACHE_GROUP = 'simplepress';
+	private const CACHE_GROUP = 'simple-panel';
 	private const CACHE_TTL   = HOUR_IN_SECONDS;
 
 	// ─── Keys de opciones ────────────────────────────────────────────────────
 
-	public const KEY_ENABLED_ROLES       = 'simplepress_enabled_roles';
-	public const KEY_ENABLED_CPTS        = 'simplepress_enabled_cpts';
-	public const KEY_CPT_CONFIG          = 'simplepress_cpt_config';
-	public const KEY_DASHBOARD_WIDGETS   = 'simplepress_dashboard_widgets';
-	public const KEY_SITE_LOGO           = 'simplepress_site_logo';
-	public const KEY_SITE_PHONE          = 'simplepress_site_phone';
-	public const KEY_SITE_WHATSAPP       = 'simplepress_site_whatsapp';
-	public const KEY_SITE_ADDRESS        = 'simplepress_site_address';
-	public const KEY_SOCIAL_INSTAGRAM    = 'simplepress_social_instagram';
-	public const KEY_SOCIAL_FACEBOOK     = 'simplepress_social_facebook';
-	public const KEY_SOCIAL_X            = 'simplepress_social_x';
-	public const KEY_SOCIAL_LINKEDIN     = 'simplepress_social_linkedin';
-	public const KEY_SOCIAL_YOUTUBE      = 'simplepress_social_youtube';
-	public const KEY_SOCIAL_TIKTOK       = 'simplepress_social_tiktok';
+	public const KEY_ENABLED_ROLES       = 'simple_panel_enabled_roles';
+	public const KEY_ENABLED_CPTS        = 'simple_panel_enabled_cpts';
+	public const KEY_CPT_CONFIG          = 'simple_panel_cpt_config';
+	public const KEY_DASHBOARD_WIDGETS   = 'simple_panel_dashboard_widgets';
+	public const KEY_SITE_LOGO           = 'simple_panel_site_logo';
+	public const KEY_SITE_PHONE          = 'simple_panel_site_phone';
+	public const KEY_SITE_WHATSAPP       = 'simple_panel_site_whatsapp';
+	public const KEY_SITE_ADDRESS        = 'simple_panel_site_address';
+	public const KEY_SOCIAL_INSTAGRAM    = 'simple_panel_social_instagram';
+	public const KEY_SOCIAL_FACEBOOK     = 'simple_panel_social_facebook';
+	public const KEY_SOCIAL_X            = 'simple_panel_social_x';
+	public const KEY_SOCIAL_LINKEDIN     = 'simple_panel_social_linkedin';
+	public const KEY_SOCIAL_YOUTUBE      = 'simple_panel_social_youtube';
+	public const KEY_SOCIAL_TIKTOK       = 'simple_panel_social_tiktok';
 
 	// ─── Métodos públicos ────────────────────────────────────────────────────
 
@@ -73,7 +73,7 @@ final class OptionsRepository {
 	}
 
 	/**
-	 * Obtiene los roles habilitados para SimplePress.
+	 * Obtiene los roles habilitados para Simple Panel.
 	 *
 	 * @return string[]
 	 */

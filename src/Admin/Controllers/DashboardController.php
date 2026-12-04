@@ -2,16 +2,16 @@
 /**
  * Controlador del Dashboard.
  *
- * @package SimplePress\Admin\Controllers
+ * @package SimplePanel\Admin\Controllers
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Controllers;
+namespace SimplePanel\Admin\Controllers;
 
-use SimplePress\Admin\Services\DashboardService;
-use SimplePress\Admin\Repositories\PostRepository;
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Services\DashboardService;
+use SimplePanel\Admin\Repositories\PostRepository;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class DashboardController
@@ -32,7 +32,7 @@ final class DashboardController {
 
 		return [
 			'view'       => 'dashboard',
-			'page_title' => __( 'Inicio', 'simplepress' ),
+			'page_title' => __( 'Inicio', 'simple-panel' ),
 			'dashboard'  => $service->get_dashboard_data(),
 		];
 	}

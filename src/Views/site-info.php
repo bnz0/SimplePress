@@ -6,7 +6,7 @@
  * @var array  $data['site_info']  Datos actuales del sitio.
  * @var string $data['notice']     Tipo de notice.
  *
- * @package SimplePress\Views
+ * @package SimplePanel\Views
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -29,12 +29,12 @@ $social_networks = [
 
 	<form
 		method="post"
-		action="<?php echo esc_url( add_query_arg( [ 'page' => 'simplepress', 'section' => 'site-info', 'action' => 'save' ], admin_url( 'admin.php' ) ) ); ?>"
+		action="<?php echo esc_url( add_query_arg( [ 'page' => 'simple-panel', 'section' => 'site-info', 'action' => 'save' ], admin_url( 'admin.php' ) ) ); ?>"
 		class="sp-form"
 		novalidate
 	>
-		<?php wp_nonce_field( 'simplepress_save_site_info' ); ?>
-		<input type="hidden" name="simplepress_action" value="save_site_info">
+		<?php wp_nonce_field( 'simple_panel_save_site_info' ); ?>
+		<input type="hidden" name="simple_panel_action" value="save_site_info">
 
 		<div class="sp-form-layout">
 
@@ -45,17 +45,17 @@ $social_networks = [
 				<div class="sp-form-section">
 					<h2 class="sp-form-section-title">
 						<i class="bi bi-image" aria-hidden="true"></i>
-						<?php esc_html_e( 'Logo del sitio', 'simplepress' ); ?>
+						<?php esc_html_e( 'Logo del sitio', 'simple-panel' ); ?>
 					</h2>
 					<div class="sp-logo-uploader">
-						<div class="sp-logo-preview" id="sp-logo-preview" aria-label="<?php esc_attr_e( 'Vista previa del logo', 'simplepress' ); ?>">
+						<div class="sp-logo-preview" id="sp-logo-preview" aria-label="<?php esc_attr_e( 'Vista previa del logo', 'simple-panel' ); ?>">
 							<template x-if="logoUrl">
 								<img :src="logoUrl" alt="Logo del sitio" class="sp-logo-img">
 							</template>
 							<template x-if="!logoUrl">
 								<div class="sp-logo-placeholder" aria-hidden="true">
 									<i class="bi bi-building"></i>
-									<span><?php esc_html_e( 'Sin logo', 'simplepress' ); ?></span>
+									<span><?php esc_html_e( 'Sin logo', 'simple-panel' ); ?></span>
 								</div>
 							</template>
 						</div>
@@ -67,7 +67,7 @@ $social_networks = [
 								id="sp-logo-select-btn"
 							>
 								<i class="bi bi-image" aria-hidden="true"></i>
-								<span x-text="logoId ? '<?php esc_attr_e( 'Cambiar logo', 'simplepress' ); ?>' : '<?php esc_attr_e( 'Seleccionar logo', 'simplepress' ); ?>'"></span>
+								<span x-text="logoId ? '<?php esc_attr_e( 'Cambiar logo', 'simple-panel' ); ?>' : '<?php esc_attr_e( 'Seleccionar logo', 'simple-panel' ); ?>'"></span>
 							</button>
 							<button
 								type="button"
@@ -77,7 +77,7 @@ $social_networks = [
 								id="sp-logo-remove-btn"
 							>
 								<i class="bi bi-x-lg" aria-hidden="true"></i>
-								<?php esc_html_e( 'Quitar', 'simplepress' ); ?>
+								<?php esc_html_e( 'Quitar', 'simple-panel' ); ?>
 							</button>
 						</div>
 						<input
@@ -93,12 +93,12 @@ $social_networks = [
 				<div class="sp-form-section">
 					<h2 class="sp-form-section-title">
 						<i class="bi bi-info-circle" aria-hidden="true"></i>
-						<?php esc_html_e( 'Información básica', 'simplepress' ); ?>
+						<?php esc_html_e( 'Información básica', 'simple-panel' ); ?>
 					</h2>
 
 					<div class="sp-field">
 						<label for="sp-blogname" class="sp-label">
-							<?php esc_html_e( 'Nombre del sitio', 'simplepress' ); ?>
+							<?php esc_html_e( 'Nombre del sitio', 'simple-panel' ); ?>
 						</label>
 						<input
 							type="text"
@@ -113,7 +113,7 @@ $social_networks = [
 
 					<div class="sp-field">
 						<label for="sp-blogdescription" class="sp-label">
-							<?php esc_html_e( 'Descripción / Slogan', 'simplepress' ); ?>
+							<?php esc_html_e( 'Descripción / Slogan', 'simple-panel' ); ?>
 						</label>
 						<input
 							type="text"
@@ -127,7 +127,7 @@ $social_networks = [
 
 					<div class="sp-field">
 						<label for="sp-admin-email" class="sp-label">
-							<?php esc_html_e( 'Correo electrónico', 'simplepress' ); ?>
+							<?php esc_html_e( 'Correo electrónico', 'simple-panel' ); ?>
 						</label>
 						<input
 							type="email"
@@ -149,12 +149,12 @@ $social_networks = [
 				<div class="sp-form-section">
 					<h2 class="sp-form-section-title">
 						<i class="bi bi-telephone" aria-hidden="true"></i>
-						<?php esc_html_e( 'Contacto', 'simplepress' ); ?>
+						<?php esc_html_e( 'Contacto', 'simple-panel' ); ?>
 					</h2>
 
 					<div class="sp-field">
 						<label for="sp-phone" class="sp-label">
-							<?php esc_html_e( 'Teléfono', 'simplepress' ); ?>
+							<?php esc_html_e( 'Teléfono', 'simple-panel' ); ?>
 						</label>
 						<div class="sp-input-with-icon">
 							<i class="bi bi-telephone" aria-hidden="true"></i>
@@ -172,7 +172,7 @@ $social_networks = [
 
 					<div class="sp-field">
 						<label for="sp-whatsapp" class="sp-label">
-							<?php esc_html_e( 'WhatsApp', 'simplepress' ); ?>
+							<?php esc_html_e( 'WhatsApp', 'simple-panel' ); ?>
 						</label>
 						<div class="sp-input-with-icon">
 							<i class="bi bi-whatsapp" aria-hidden="true"></i>
@@ -190,7 +190,7 @@ $social_networks = [
 
 					<div class="sp-field">
 						<label for="sp-address" class="sp-label">
-							<?php esc_html_e( 'Dirección', 'simplepress' ); ?>
+							<?php esc_html_e( 'Dirección', 'simple-panel' ); ?>
 						</label>
 						<div class="sp-input-with-icon">
 							<i class="bi bi-geo-alt" aria-hidden="true"></i>
@@ -201,7 +201,7 @@ $social_networks = [
 								class="sp-input"
 								value="<?php echo esc_attr( $info['address'] ?? '' ); ?>"
 								autocomplete="street-address"
-								placeholder="<?php esc_attr_e( 'Calle, número, ciudad, país', 'simplepress' ); ?>"
+								placeholder="<?php esc_attr_e( 'Calle, número, ciudad, país', 'simple-panel' ); ?>"
 							>
 						</div>
 					</div>
@@ -211,7 +211,7 @@ $social_networks = [
 				<div class="sp-form-section">
 					<h2 class="sp-form-section-title">
 						<i class="bi bi-share" aria-hidden="true"></i>
-						<?php esc_html_e( 'Redes sociales', 'simplepress' ); ?>
+						<?php esc_html_e( 'Redes sociales', 'simple-panel' ); ?>
 					</h2>
 
 					<?php foreach ( $social_networks as $key => $network ) : ?>
@@ -244,7 +244,7 @@ $social_networks = [
 		<div class="sp-form-actions">
 			<button type="submit" class="sp-btn sp-btn-primary sp-btn-lg" id="sp-save-site-info">
 				<i class="bi bi-check-lg" aria-hidden="true"></i>
-				<?php esc_html_e( 'Guardar cambios', 'simplepress' ); ?>
+				<?php esc_html_e( 'Guardar cambios', 'simple-panel' ); ?>
 			</button>
 		</div>
 
@@ -261,7 +261,7 @@ function spMediaUpload() {
 
 		openMediaLibrary() {
 			if ( ! window.wp || ! window.wp.media ) {
-				alert( '<?php esc_attr_e( 'La biblioteca de medios no está disponible.', 'simplepress' ); ?>' );
+				alert( '<?php esc_attr_e( 'La biblioteca de medios no está disponible.', 'simple-panel' ); ?>' );
 				return;
 			}
 
@@ -271,10 +271,10 @@ function spMediaUpload() {
 			}
 
 			this.frame = wp.media({
-				title: '<?php esc_attr_e( 'Seleccionar logo', 'simplepress' ); ?>',
+				title: '<?php esc_attr_e( 'Seleccionar logo', 'simple-panel' ); ?>',
 				multiple: false,
 				library: { type: 'image' },
-				button: { text: '<?php esc_attr_e( 'Usar como logo', 'simplepress' ); ?>' }
+				button: { text: '<?php esc_attr_e( 'Usar como logo', 'simple-panel' ); ?>' }
 			});
 
 			this.frame.on( 'select', () => {

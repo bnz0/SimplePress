@@ -9,7 +9,7 @@
  * @var array  $data['dashboard_widgets'] Widgets disponibles.
  * @var array  $data['active_widgets']    Widgets activos.
  *
- * @package SimplePress\Views
+ * @package SimplePanel\Views
  */
 
 defined( 'ABSPATH' ) || exit;
@@ -25,11 +25,11 @@ $active_w    = $data['active_widgets']    ?? [];
 
 	<form
 		method="post"
-		action="<?php echo esc_url( add_query_arg( [ 'page' => 'simplepress', 'section' => 'settings', 'action' => 'save' ], admin_url( 'admin.php' ) ) ); ?>"
+		action="<?php echo esc_url( add_query_arg( [ 'page' => 'simple-panel', 'section' => 'settings', 'action' => 'save' ], admin_url( 'admin.php' ) ) ); ?>"
 		class="sp-form"
 	>
-		<?php wp_nonce_field( 'simplepress_save_settings' ); ?>
-		<input type="hidden" name="simplepress_action" value="save_settings">
+		<?php wp_nonce_field( 'simple_panel_save_settings' ); ?>
+		<input type="hidden" name="simple_panel_action" value="save_settings">
 
 		<!-- ── Sección 1: Roles ──────────────────────────────────────────── -->
 		<div class="sp-settings-section" id="sp-settings-roles" x-data="{ open: true }">
@@ -42,14 +42,14 @@ $active_w    = $data['active_widgets']    ?? [];
 			>
 				<div class="sp-settings-section__title">
 					<i class="bi bi-people" aria-hidden="true"></i>
-					<span><?php esc_html_e( 'Roles habilitados', 'simplepress' ); ?></span>
+					<span><?php esc_html_e( 'Roles habilitados', 'simple-panel' ); ?></span>
 				</div>
 				<i class="bi bi-chevron-down sp-settings-section__chevron" :class="{ 'rotate-180': open }" aria-hidden="true"></i>
 			</button>
 
 			<div class="sp-settings-section__body" id="sp-roles-body" x-show="open" x-collapse>
 				<p class="sp-settings-section__desc">
-					<?php esc_html_e( 'Los usuarios con estos roles verán SimplePress en lugar del panel clásico de WordPress.', 'simplepress' ); ?>
+					<?php esc_html_e( 'Los usuarios con estos roles verán Simple Panel en lugar del panel clásico de WordPress.', 'simple-panel' ); ?>
 				</p>
 				<div class="sp-roles-grid">
 					<?php foreach ( $wp_roles as $role_key => $role_name ) :
@@ -71,7 +71,7 @@ $active_w    = $data['active_widgets']    ?? [];
 						</div>
 						<span class="sp-role-name"><?php echo esc_html( translate_user_role( $role_name ) ); ?></span>
 						<?php if ( $is_admin ) : ?>
-						<span class="sp-role-locked" aria-label="<?php esc_attr_e( 'Obligatorio', 'simplepress' ); ?>">
+						<span class="sp-role-locked" aria-label="<?php esc_attr_e( 'Obligatorio', 'simple-panel' ); ?>">
 							<i class="bi bi-lock" aria-hidden="true"></i>
 						</span>
 						<?php endif; ?>
@@ -92,7 +92,7 @@ $active_w    = $data['active_widgets']    ?? [];
 			>
 				<div class="sp-settings-section__title">
 					<i class="bi bi-collection" aria-hidden="true"></i>
-					<span><?php esc_html_e( 'Custom Post Types', 'simplepress' ); ?></span>
+					<span><?php esc_html_e( 'Custom Post Types', 'simple-panel' ); ?></span>
 				</div>
 				<i class="bi bi-chevron-down sp-settings-section__chevron" :class="{ 'rotate-180': open }" aria-hidden="true"></i>
 			</button>
@@ -101,11 +101,11 @@ $active_w    = $data['active_widgets']    ?? [];
 				<?php if ( empty( $cpts ) ) : ?>
 				<div class="sp-empty-state sp-empty-state--sm" role="status">
 					<i class="bi bi-collection" aria-hidden="true"></i>
-					<p><?php esc_html_e( 'No se detectaron Custom Post Types en esta instalación.', 'simplepress' ); ?></p>
+					<p><?php esc_html_e( 'No se detectaron Custom Post Types en esta instalación.', 'simple-panel' ); ?></p>
 				</div>
 				<?php else : ?>
 				<p class="sp-settings-section__desc">
-					<?php esc_html_e( 'Habilita los tipos de contenido que deseas gestionar desde SimplePress.', 'simplepress' ); ?>
+					<?php esc_html_e( 'Habilita los tipos de contenido que deseas gestionar desde Simple Panel.', 'simple-panel' ); ?>
 				</p>
 				<div class="sp-cpts-list">
 					<?php foreach ( $cpts as $post_type => $config ) : ?>
@@ -127,7 +127,7 @@ $active_w    = $data['active_widgets']    ?? [];
 									class="sp-toggle__btn"
 									@click="enabled = !enabled"
 									:aria-pressed="enabled.toString()"
-									:aria-label="'<?php echo esc_js( __( 'Habilitar', 'simplepress' ) ); ?> ' + '<?php echo esc_js( $config['original_label'] ); ?>'"
+									:aria-label="'<?php echo esc_js( __( 'Habilitar', 'simple-panel' ) ); ?> ' + '<?php echo esc_js( $config['original_label'] ); ?>'"
 									role="switch"
 								>
 									<span class="sp-toggle__thumb"></span>
@@ -144,7 +144,7 @@ $active_w    = $data['active_widgets']    ?? [];
 							<div class="sp-cpt-config-grid">
 								<div class="sp-field">
 									<label for="sp-cpt-label-<?php echo esc_attr( $post_type ); ?>" class="sp-label sp-label--sm">
-										<?php esc_html_e( 'Nombre visible', 'simplepress' ); ?>
+										<?php esc_html_e( 'Nombre visible', 'simple-panel' ); ?>
 									</label>
 									<input
 										type="text"
@@ -157,7 +157,7 @@ $active_w    = $data['active_widgets']    ?? [];
 
 								<div class="sp-field">
 									<label for="sp-cpt-icon-<?php echo esc_attr( $post_type ); ?>" class="sp-label sp-label--sm">
-										<?php esc_html_e( 'Ícono Bootstrap Icons', 'simplepress' ); ?>
+										<?php esc_html_e( 'Ícono Bootstrap Icons', 'simple-panel' ); ?>
 									</label>
 									<div class="sp-input-with-icon">
 										<i class="bi <?php echo esc_attr( $config['icon'] ); ?>" id="sp-cpt-icon-preview-<?php echo esc_attr( $post_type ); ?>" aria-hidden="true"></i>
@@ -175,7 +175,7 @@ $active_w    = $data['active_widgets']    ?? [];
 
 								<div class="sp-field">
 									<label for="sp-cpt-color-<?php echo esc_attr( $post_type ); ?>" class="sp-label sp-label--sm">
-										<?php esc_html_e( 'Color de acento', 'simplepress' ); ?>
+										<?php esc_html_e( 'Color de acento', 'simple-panel' ); ?>
 									</label>
 									<input
 										type="color"
@@ -188,7 +188,7 @@ $active_w    = $data['active_widgets']    ?? [];
 
 								<div class="sp-field">
 									<label for="sp-cpt-order-<?php echo esc_attr( $post_type ); ?>" class="sp-label sp-label--sm">
-										<?php esc_html_e( 'Orden en sidebar', 'simplepress' ); ?>
+										<?php esc_html_e( 'Orden en sidebar', 'simple-panel' ); ?>
 									</label>
 									<input
 										type="number"
@@ -221,14 +221,14 @@ $active_w    = $data['active_widgets']    ?? [];
 			>
 				<div class="sp-settings-section__title">
 					<i class="bi bi-grid" aria-hidden="true"></i>
-					<span><?php esc_html_e( 'Widgets del Dashboard', 'simplepress' ); ?></span>
+					<span><?php esc_html_e( 'Widgets del Dashboard', 'simple-panel' ); ?></span>
 				</div>
 				<i class="bi bi-chevron-down sp-settings-section__chevron" :class="{ 'rotate-180': open }" aria-hidden="true"></i>
 			</button>
 
 			<div class="sp-settings-section__body" id="sp-widgets-body" x-show="open" x-collapse>
 				<p class="sp-settings-section__desc">
-					<?php esc_html_e( 'Selecciona qué tarjetas mostrar en el Dashboard.', 'simplepress' ); ?>
+					<?php esc_html_e( 'Selecciona qué tarjetas mostrar en el Dashboard.', 'simple-panel' ); ?>
 				</p>
 				<div class="sp-widgets-grid">
 					<?php foreach ( $widgets as $widget_key => $widget_label ) :
@@ -260,7 +260,7 @@ $active_w    = $data['active_widgets']    ?? [];
 		<div class="sp-form-actions">
 			<button type="submit" class="sp-btn sp-btn-primary sp-btn-lg" id="sp-save-settings">
 				<i class="bi bi-check-lg" aria-hidden="true"></i>
-				<?php esc_html_e( 'Guardar configuración', 'simplepress' ); ?>
+				<?php esc_html_e( 'Guardar configuración', 'simple-panel' ); ?>
 			</button>
 		</div>
 

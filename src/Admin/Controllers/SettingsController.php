@@ -4,15 +4,15 @@
  *
  * Gestiona: roles habilitados, configuración de CPTs y widgets del dashboard.
  *
- * @package SimplePress\Admin\Controllers
+ * @package SimplePanel\Admin\Controllers
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Controllers;
+namespace SimplePanel\Admin\Controllers;
 
-use SimplePress\Admin\Services\CptService;
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Services\CptService;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class SettingsController
@@ -27,7 +27,7 @@ final class SettingsController {
 	 */
 	public function handle( string $action ): array {
 		if ( ! current_user_can( 'manage_options' ) ) {
-			wp_die( esc_html__( 'No tienes permisos para acceder a la configuración.', 'simplepress' ) );
+			wp_die( esc_html__( 'No tienes permisos para acceder a la configuración.', 'simple-panel' ) );
 		}
 
 		$options_repo = new OptionsRepository();
@@ -50,20 +50,20 @@ final class SettingsController {
 
 		// Widgets disponibles del dashboard.
 		$dashboard_widgets = [
-			'greeting' => __( 'Saludo y último acceso', 'simplepress' ),
-			'posts'    => __( 'Publicaciones', 'simplepress' ),
-			'pages'    => __( 'Páginas', 'simplepress' ),
-			'comments' => __( 'Comentarios pendientes', 'simplepress' ),
-			'storage'  => __( 'Espacio utilizado', 'simplepress' ),
-			'updates'  => __( 'Actualizaciones disponibles', 'simplepress' ),
-			'recent'   => __( 'Actividad reciente', 'simplepress' ),
+			'greeting' => __( 'Saludo y último acceso', 'simple-panel' ),
+			'posts'    => __( 'Publicaciones', 'simple-panel' ),
+			'pages'    => __( 'Páginas', 'simple-panel' ),
+			'comments' => __( 'Comentarios pendientes', 'simple-panel' ),
+			'storage'  => __( 'Espacio utilizado', 'simple-panel' ),
+			'updates'  => __( 'Actualizaciones disponibles', 'simple-panel' ),
+			'recent'   => __( 'Actividad reciente', 'simple-panel' ),
 		];
 
 		$active_widgets = $options_repo->get_dashboard_widgets();
 
 		return [
 			'view'              => 'settings',
-			'page_title'        => __( 'Configuración', 'simplepress' ),
+			'page_title'        => __( 'Configuración', 'simple-panel' ),
 			'wp_roles'          => $wp_roles,
 			'enabled_roles'     => $enabled_roles,
 			'cpts'              => $cpt_service->get_all_cpts_with_config(),
@@ -78,8 +78,8 @@ final class SettingsController {
 	 */
 	private function do_save( OptionsRepository $options_repo ): array {
 		// Verificar nonce.
-		if ( ! check_admin_referer( 'simplepress_save_settings' ) ) {
-			wp_die( esc_html__( 'Solicitud no válida.', 'simplepress' ) );
+		if ( ! check_admin_referer( 'simple_panel_save_settings' ) ) {
+			wp_die( esc_html__( 'Solicitud no válida.', 'simple-panel' ) );
 		}
 
 		// ── Roles habilitados ──────────────────────────────────────────────
@@ -130,7 +130,7 @@ final class SettingsController {
 		wp_safe_redirect(
 			add_query_arg(
 				[
-					'page'    => 'simplepress',
+					'page'    => 'simple-panel',
 					'section' => 'settings',
 					'notice'  => 'save_success',
 				],

@@ -3,9 +3,9 @@
  * Limpieza del plugin al desinstalarlo.
  *
  * Este archivo se ejecuta cuando el usuario elimina el plugin desde el panel de WordPress.
- * Elimina todas las opciones guardadas por SimplePress.
+ * Elimina todas las opciones guardadas por Simple Panel.
  *
- * @package SimplePress
+ * @package SimplePanel
  */
 
 declare( strict_types=1 );
@@ -13,27 +13,31 @@ declare( strict_types=1 );
 // Solo ejecutar desde WordPress.
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
-// Opciones registradas por SimplePress.
+// Opciones registradas por Simple Panel.
 $options = [
-	'simplepress_enabled_roles',
-	'simplepress_enabled_cpts',
-	'simplepress_cpt_config',
-	'simplepress_dashboard_widgets',
-	'simplepress_site_logo',
-	'simplepress_site_phone',
-	'simplepress_site_whatsapp',
-	'simplepress_site_address',
-	'simplepress_social_instagram',
-	'simplepress_social_facebook',
-	'simplepress_social_x',
-	'simplepress_social_linkedin',
-	'simplepress_social_youtube',
-	'simplepress_social_tiktok',
+	'simple_panel_enabled_roles',
+	'simple_panel_enabled_cpts',
+	'simple_panel_cpt_config',
+	'simple_panel_dashboard_widgets',
+	'simple_panel_site_logo',
+	'simple_panel_site_phone',
+	'simple_panel_site_whatsapp',
+	'simple_panel_site_address',
+	'simple_panel_social_instagram',
+	'simple_panel_social_facebook',
+	'simple_panel_social_x',
+	'simple_panel_social_linkedin',
+	'simple_panel_social_youtube',
+	'simple_panel_social_tiktok',
 ];
 
 foreach ( $options as $option ) {
 	delete_option( $option );
+	// Opciones heredadas de versiones anteriores.
+	delete_option( str_replace( 'simple_panel_', 'simplepress_', $option ) );
 }
 
-// Limpiar caché de SimplePress.
-wp_cache_flush_group( 'simplepress' );
+delete_option( 'simple_panel_migrated' );
+
+// Limpiar caché de Simple Panel.
+wp_cache_flush_group( 'simple-panel' );

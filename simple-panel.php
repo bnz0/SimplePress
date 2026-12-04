@@ -1,13 +1,14 @@
 <?php
 /**
- * Plugin Name:       SimplePress Admin
- * Plugin URI:        https://simplepress.app
+ * Plugin Name:       Simple Panel – Admin for Business Owners
+ * Plugin URI:        https://github.com/bnz0/simple-panel
  * Description:       Una interfaz de administración moderna y minimalista para WordPress, pensada para dueños de negocio.
- * Version:           1.0.2
+ * Version:           1.1.0
  * Requires at least: 6.4
  * Requires PHP:      8.2
- * Author:            SimplePress
- * Text Domain:       simplepress
+ * Author:            Caligo Taller
+ * Author URI:        https://caligotaller.cl
+ * Text Domain:       simple-panel
  * Domain Path:       /languages
  * License:           GPL v2 or later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
@@ -24,7 +25,7 @@ if ( version_compare( PHP_VERSION, '8.2', '<' ) ) {
 		'admin_notices',
 		static function (): void {
 			echo '<div class="notice notice-error"><p>' .
-				esc_html__( 'SimplePress requiere PHP 8.2 o superior. Por favor actualiza tu servidor.', 'simplepress' ) .
+				esc_html__( 'Simple Panel requiere PHP 8.2 o superior. Por favor actualiza tu servidor.', 'simple-panel' ) .
 				'</p></div>';
 		}
 	);
@@ -37,7 +38,7 @@ if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 		'admin_notices',
 		static function (): void {
 			echo '<div class="notice notice-error"><p>' .
-				esc_html__( 'SimplePress requiere WordPress 6.4 o superior.', 'simplepress' ) .
+				esc_html__( 'Simple Panel requiere WordPress 6.4 o superior.', 'simple-panel' ) .
 				'</p></div>';
 		}
 	);
@@ -46,18 +47,18 @@ if ( version_compare( get_bloginfo( 'version' ), '6.4', '<' ) ) {
 
 // ─── Constantes ──────────────────────────────────────────────────────────────
 
-define( 'SIMPLEPRESS_VERSION', '1.0.2' );
-define( 'SIMPLEPRESS_DIR',      plugin_dir_path( __FILE__ ) );
-define( 'SIMPLEPRESS_URL',      plugin_dir_url( __FILE__ ) );
-define( 'SIMPLEPRESS_BASENAME', plugin_basename( __FILE__ ) );
-define( 'SIMPLEPRESS_SLUG',     'simplepress' );
+define( 'SIMPLE_PANEL_VERSION', '1.1.0' );
+define( 'SIMPLE_PANEL_DIR',      plugin_dir_path( __FILE__ ) );
+define( 'SIMPLE_PANEL_URL',      plugin_dir_url( __FILE__ ) );
+define( 'SIMPLE_PANEL_BASENAME', plugin_basename( __FILE__ ) );
+define( 'SIMPLE_PANEL_SLUG',     'simple-panel' );
 
 // ─── Autoloader PSR-4 ────────────────────────────────────────────────────────
 
 spl_autoload_register(
 	static function ( string $class ): void {
-		$prefix   = 'SimplePress\\';
-		$base_dir = SIMPLEPRESS_DIR . 'src/';
+		$prefix   = 'SimplePanel\\';
+		$base_dir = SIMPLE_PANEL_DIR . 'src/';
 
 		if ( ! str_starts_with( $class, $prefix ) ) {
 			return;
@@ -77,15 +78,43 @@ spl_autoload_register(
 register_activation_hook(
 	__FILE__,
 	static function (): void {
-		SimplePress\Admin\AdminLoader::activate();
+		SimplePanel\Admin\AdminLoader::activate();
 	}
 );
 
 register_deactivation_hook(
 	__FILE__,
 	static function (): void {
-		SimplePress\Admin\AdminLoader::deactivate();
+		SimplePanel\Admin\AdminLoader::deactivate();
 	}
+);
+
+// ─── Migración desde versiones anteriores (prefijo simplepress_) ─────────────
+
+add_action(
+	'plugins_loaded',
+	static function (): void {
+		if ( get_option( 'simple_panel_migrated' ) ) {
+			return;
+		}
+
+		$map = [
+			'enabled_roles', 'enabled_cpts', 'cpt_config', 'dashboard_widgets',
+			'site_logo', 'site_phone', 'site_whatsapp', 'site_address',
+			'social_instagram', 'social_facebook', 'social_x', 'social_linkedin',
+			'social_youtube', 'social_tiktok',
+		];
+
+		foreach ( $map as $key ) {
+			$old = get_option( 'simplepress_' . $key, null );
+			if ( null !== $old && false === get_option( 'simple_panel_' . $key, false ) ) {
+				update_option( 'simple_panel_' . $key, $old );
+			}
+		}
+
+		update_option( 'simple_panel_migrated', 1 );
+	},
+	5
 );
 
 // ─── Inicialización ──────────────────────────────────────────────────────────
@@ -94,11 +123,11 @@ add_action(
 	'plugins_loaded',
 	static function (): void {
 		load_plugin_textdomain(
-			'simplepress',
+			'simple-panel',
 			false,
-			dirname( SIMPLEPRESS_BASENAME ) . '/languages'
+			dirname( SIMPLE_PANEL_BASENAME ) . '/languages'
 		);
 
-		( new SimplePress\Admin\AdminLoader() )->init();
+		( new SimplePanel\Admin\AdminLoader() )->init();
 	}
 );

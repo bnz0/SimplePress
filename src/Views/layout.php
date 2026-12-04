@@ -1,6 +1,6 @@
 <?php
 /**
- * Layout principal de SimplePress.
+ * Layout principal de Simple Panel.
  *
  * Variables disponibles (inyectadas por AdminLoader::render_page):
  * @var array        $sidebar_items   Ítems de navegación del sidebar.
@@ -9,20 +9,20 @@
  * @var string       $page_title      Título de la página actual.
  * @var array        $data            Datos completos del controlador.
  *
- * @package SimplePress\Views
+ * @package SimplePanel\Views
  */
 
 defined( 'ABSPATH' ) || exit;
 
-$view_file = SIMPLEPRESS_DIR . 'src/Views/' . ( $data['view'] ?? 'dashboard' ) . '.php';
+$view_file = SIMPLE_PANEL_DIR . 'src/Views/' . ( $data['view'] ?? 'dashboard' ) . '.php';
 
 if ( ! file_exists( $view_file ) ) {
-	wp_die( esc_html__( 'Vista no encontrada.', 'simplepress' ) );
+	wp_die( esc_html__( 'Vista no encontrada.', 'simple-panel' ) );
 }
 
 $user        = wp_get_current_user();
 $avatar_url  = get_avatar_url( $user->ID, [ 'size' => 40 ] );
-$logout_url  = wp_logout_url( admin_url( 'admin.php?page=simplepress' ) );
+$logout_url  = wp_logout_url( admin_url( 'admin.php?page=simple-panel' ) );
 $site_name   = get_bloginfo( 'name' );
 
 // Detectar notices de query string.
@@ -35,7 +35,7 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 		class="sp-sidebar"
 		:class="{ 'sp-sidebar--open': sidebarOpen }"
 		role="navigation"
-		aria-label="<?php esc_attr_e( 'Navegación principal', 'simplepress' ); ?>"
+		aria-label="<?php esc_attr_e( 'Navegación principal', 'simple-panel' ); ?>"
 		id="sp-sidebar"
 	>
 		<!-- Brand -->
@@ -43,11 +43,11 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 			<div class="sp-brand-logo">
 				<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
 			</div>
-			<span class="sp-brand-name">SimplePress</span>
+			<span class="sp-brand-name">Simple Panel</span>
 			<button
 				class="sp-sidebar__close"
 				@click="sidebarOpen = false"
-				aria-label="<?php esc_attr_e( 'Cerrar menú', 'simplepress' ); ?>"
+				aria-label="<?php esc_attr_e( 'Cerrar menú', 'simple-panel' ); ?>"
 				aria-expanded="true"
 			>
 				<i class="bi bi-x-lg" aria-hidden="true"></i>
@@ -60,11 +60,11 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 		</div>
 
 		<!-- Navigation -->
-		<nav class="sp-sidebar__nav" aria-label="<?php esc_attr_e( 'Menú principal', 'simplepress' ); ?>">
+		<nav class="sp-sidebar__nav" aria-label="<?php esc_attr_e( 'Menú principal', 'simple-panel' ); ?>">
 			<ul class="sp-nav-list" role="list">
 				<?php foreach ( $sidebar_items as $item ) :
 					$is_cpt = isset( $item['post_type'] );
-					$args   = [ 'page' => 'simplepress', 'section' => $item['section'] ];
+					$args   = [ 'page' => 'simple-panel', 'section' => $item['section'] ];
 					if ( $is_cpt ) {
 						$args['post_type'] = $item['post_type'];
 					}
@@ -104,8 +104,8 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 			<a
 				href="<?php echo esc_url( $logout_url ); ?>"
 				class="sp-logout-btn"
-				title="<?php esc_attr_e( 'Cerrar sesión', 'simplepress' ); ?>"
-				aria-label="<?php esc_attr_e( 'Cerrar sesión', 'simplepress' ); ?>"
+				title="<?php esc_attr_e( 'Cerrar sesión', 'simple-panel' ); ?>"
+				aria-label="<?php esc_attr_e( 'Cerrar sesión', 'simple-panel' ); ?>"
 			>
 				<i class="bi bi-box-arrow-right" aria-hidden="true"></i>
 			</a>
@@ -130,7 +130,7 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 				@click="sidebarOpen = !sidebarOpen"
 				:aria-expanded="sidebarOpen.toString()"
 				aria-controls="sp-sidebar"
-				aria-label="<?php esc_attr_e( 'Alternar menú', 'simplepress' ); ?>"
+				aria-label="<?php esc_attr_e( 'Alternar menú', 'simple-panel' ); ?>"
 			>
 				<i class="bi bi-list" aria-hidden="true"></i>
 			</button>
@@ -147,7 +147,7 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 					id="sp-new-content-btn"
 				>
 					<i class="bi bi-plus-lg" aria-hidden="true"></i>
-					<span><?php esc_html_e( 'Nuevo', 'simplepress' ); ?></span>
+					<span><?php esc_html_e( 'Nuevo', 'simple-panel' ); ?></span>
 				</a>
 				<?php endif; ?>
 
@@ -157,8 +157,8 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 					target="_blank"
 					rel="noopener noreferrer"
 					class="sp-topbar__site-link"
-					title="<?php esc_attr_e( 'Ver el sitio', 'simplepress' ); ?>"
-					aria-label="<?php esc_attr_e( 'Ver el sitio en una nueva pestaña', 'simplepress' ); ?>"
+					title="<?php esc_attr_e( 'Ver el sitio', 'simple-panel' ); ?>"
+					aria-label="<?php esc_attr_e( 'Ver el sitio en una nueva pestaña', 'simple-panel' ); ?>"
 				>
 					<i class="bi bi-box-arrow-up-right" aria-hidden="true"></i>
 				</a>
@@ -170,12 +170,12 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 		<div class="sp-notice-bar" role="alert" aria-live="polite">
 			<?php
 			$notice_messages = [
-				'save_success'      => [ 'type' => 'success', 'msg' => __( 'Cambios guardados correctamente.', 'simplepress' ) ],
-				'save_error'        => [ 'type' => 'danger',  'msg' => __( 'Error al guardar. Por favor inténtalo nuevamente.', 'simplepress' ) ],
-				'duplicate_success' => [ 'type' => 'success', 'msg' => __( 'Elemento duplicado como borrador.', 'simplepress' ) ],
-				'duplicate_error'   => [ 'type' => 'danger',  'msg' => __( 'Error al duplicar el elemento.', 'simplepress' ) ],
-				'trash_success'     => [ 'type' => 'success', 'msg' => __( 'Elemento enviado a la papelera.', 'simplepress' ) ],
-				'trash_error'       => [ 'type' => 'danger',  'msg' => __( 'Error al eliminar el elemento.', 'simplepress' ) ],
+				'save_success'      => [ 'type' => 'success', 'msg' => __( 'Cambios guardados correctamente.', 'simple-panel' ) ],
+				'save_error'        => [ 'type' => 'danger',  'msg' => __( 'Error al guardar. Por favor inténtalo nuevamente.', 'simple-panel' ) ],
+				'duplicate_success' => [ 'type' => 'success', 'msg' => __( 'Elemento duplicado como borrador.', 'simple-panel' ) ],
+				'duplicate_error'   => [ 'type' => 'danger',  'msg' => __( 'Error al duplicar el elemento.', 'simple-panel' ) ],
+				'trash_success'     => [ 'type' => 'success', 'msg' => __( 'Elemento enviado a la papelera.', 'simple-panel' ) ],
+				'trash_error'       => [ 'type' => 'danger',  'msg' => __( 'Error al eliminar el elemento.', 'simple-panel' ) ],
 			];
 
 			if ( isset( $notice_messages[ $notice ] ) ) :
@@ -184,7 +184,7 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 			<div class="sp-alert sp-alert-<?php echo esc_attr( $n['type'] ); ?>" role="alert">
 				<i class="bi bi-<?php echo $n['type'] === 'success' ? 'check-circle' : 'exclamation-circle'; ?>" aria-hidden="true"></i>
 				<?php echo esc_html( $n['msg'] ); ?>
-				<button type="button" class="sp-alert-close" aria-label="<?php esc_attr_e( 'Cerrar notificación', 'simplepress' ); ?>" onclick="this.parentElement.remove()">
+				<button type="button" class="sp-alert-close" aria-label="<?php esc_attr_e( 'Cerrar notificación', 'simple-panel' ); ?>" onclick="this.parentElement.remove()">
 					<i class="bi bi-x" aria-hidden="true"></i>
 				</button>
 			</div>
@@ -200,7 +200,7 @@ $notice = sanitize_key( $_GET['notice'] ?? '' );
 	</div><!-- .sp-main-wrapper -->
 
 	<!-- FAB to return to Native WP -->
-	<a href="<?php echo esc_url( admin_url( 'index.php?sp_classic=1' ) ); ?>" class="sp-fab-classic" title="<?php esc_attr_e( 'Volver a WordPress Clásico', 'simplepress' ); ?>" aria-label="<?php esc_attr_e( 'Volver a WordPress Clásico', 'simplepress' ); ?>">
+	<a href="<?php echo esc_url( admin_url( 'index.php?sp_classic=1' ) ); ?>" class="sp-fab-classic" title="<?php esc_attr_e( 'Volver a WordPress Clásico', 'simple-panel' ); ?>" aria-label="<?php esc_attr_e( 'Volver a WordPress Clásico', 'simple-panel' ); ?>">
 		<i class="bi bi-wordpress" aria-hidden="true"></i>
 	</a>
 

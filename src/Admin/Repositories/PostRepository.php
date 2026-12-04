@@ -1,23 +1,23 @@
 <?php
 /**
- * Repositorio de posts para SimplePress.
+ * Repositorio de posts para Simple Panel.
  *
  * Abstrae todas las consultas WP_Query y funciones nativas de WordPress
  * relacionadas con posts, páginas y CPTs.
  *
- * @package SimplePress\Admin\Repositories
+ * @package SimplePanel\Admin\Repositories
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin\Repositories;
+namespace SimplePanel\Admin\Repositories;
 
 /**
  * Class PostRepository
  */
 final class PostRepository {
 
-	private const CACHE_GROUP = 'simplepress_posts';
+	private const CACHE_GROUP = 'simple_panel_posts';
 	private const CACHE_TTL   = 5 * MINUTE_IN_SECONDS;
 
 	// ─── Consultas ───────────────────────────────────────────────────────────
@@ -81,14 +81,14 @@ final class PostRepository {
 		$original = $this->get_by_id( $post_id );
 
 		if ( ! $original ) {
-			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simplepress' ) );
+			return new \WP_Error( 'not_found', __( 'Post no encontrado.', 'simple-panel' ) );
 		}
 
 		// Crear copia del post.
 		$new_post_args = [
 			'post_title'   => sprintf(
 				/* translators: %s: Título del post original. */
-				__( 'Copia de %s', 'simplepress' ),
+				__( 'Copia de %s', 'simple-panel' ),
 				$original->post_title
 			),
 			'post_content' => $original->post_content,
@@ -137,7 +137,7 @@ final class PostRepository {
 		$result = wp_trash_post( $post_id );
 
 		if ( ! $result ) {
-			return new \WP_Error( 'trash_failed', __( 'No se pudo eliminar el elemento.', 'simplepress' ) );
+			return new \WP_Error( 'trash_failed', __( 'No se pudo eliminar el elemento.', 'simple-panel' ) );
 		}
 
 		wp_cache_flush_group( self::CACHE_GROUP );

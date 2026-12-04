@@ -6,22 +6,22 @@
  * - Registrar el menú de WordPress
  * - Enqueue condicional de assets
  * - Routing de secciones a controladores
- * - Gestión de roles (redirect al activar SimplePress)
+ * - Gestión de roles (redirect al activar Simple Panel)
  * - Inyección de CSS/JS sobre el editor de bloques (Gutenberg)
  *
- * @package SimplePress\Admin
+ * @package SimplePanel\Admin
  */
 
 declare( strict_types=1 );
 
-namespace SimplePress\Admin;
+namespace SimplePanel\Admin;
 
-use SimplePress\Admin\Controllers\DashboardController;
-use SimplePress\Admin\Controllers\PostsController;
-use SimplePress\Admin\Controllers\SiteInfoController;
-use SimplePress\Admin\Controllers\SettingsController;
-use SimplePress\Admin\Services\CptService;
-use SimplePress\Admin\Repositories\OptionsRepository;
+use SimplePanel\Admin\Controllers\DashboardController;
+use SimplePanel\Admin\Controllers\PostsController;
+use SimplePanel\Admin\Controllers\SiteInfoController;
+use SimplePanel\Admin\Controllers\SettingsController;
+use SimplePanel\Admin\Services\CptService;
+use SimplePanel\Admin\Repositories\OptionsRepository;
 
 /**
  * Class AdminLoader
@@ -29,7 +29,7 @@ use SimplePress\Admin\Repositories\OptionsRepository;
 final class AdminLoader {
 
 	/** Slug de la página principal. */
-	private const PAGE_SLUG = 'simplepress';
+	private const PAGE_SLUG = 'simple-panel';
 
 	/** Hook name de la página registrada en WP. */
 	private string $page_hook = '';
@@ -45,10 +45,10 @@ final class AdminLoader {
 		add_action( 'admin_print_styles',      [ $this, 'inject_editor_styles' ] );
 		add_action( 'admin_print_scripts',     [ $this, 'inject_editor_scripts' ] );
 		add_action( 'wp_before_admin_bar_render', [ $this, 'maybe_remove_admin_bar' ] );
-		add_action( 'admin_bar_menu',          [ $this, 'add_simplepress_admin_bar_link' ], 999 );
+		add_action( 'admin_bar_menu',          [ $this, 'add_simple_panel_admin_bar_link' ], 999 );
 		add_filter( 'admin_body_class',        [ $this, 'add_body_class' ] );
 
-		// Pantalla de login con el estilo de SimplePress.
+		// Pantalla de login con el estilo de Simple Panel.
 		( new LoginStyler() )->init();
 	}
 
@@ -59,14 +59,14 @@ final class AdminLoader {
 	 */
 	public static function activate(): void {
 		// Rol habilitado por defecto: administrator.
-		if ( ! get_option( 'simplepress_enabled_roles' ) ) {
-			update_option( 'simplepress_enabled_roles', [ 'administrator' ] );
+		if ( ! get_option( 'simple_panel_enabled_roles' ) ) {
+			update_option( 'simple_panel_enabled_roles', [ 'administrator' ] );
 		}
 
 		// Widgets del dashboard activados por defecto.
-		if ( ! get_option( 'simplepress_dashboard_widgets' ) ) {
+		if ( ! get_option( 'simple_panel_dashboard_widgets' ) ) {
 			update_option(
-				'simplepress_dashboard_widgets',
+				'simple_panel_dashboard_widgets',
 				[
 					'greeting'      => true,
 					'posts'         => true,
@@ -92,12 +92,12 @@ final class AdminLoader {
 	// ─── Menú ────────────────────────────────────────────────────────────────
 
 	/**
-	 * Registra el menú principal de SimplePress en wp-admin.
+	 * Registra el menú principal de Simple Panel en wp-admin.
 	 */
 	public function register_menu(): void {
 		$this->page_hook = add_menu_page(
-			__( 'SimplePress', 'simplepress' ),
-			__( 'SimplePress', 'simplepress' ),
+			__( 'Simple Panel', 'simple-panel' ),
+			__( 'Simple Panel', 'simple-panel' ),
 			'read',
 			self::PAGE_SLUG,
 			[ $this, 'render_page' ],
@@ -109,7 +109,7 @@ final class AdminLoader {
 	// ─── Assets ──────────────────────────────────────────────────────────────
 
 	/**
-	 * Registra y encola assets SOLO en páginas de SimplePress.
+	 * Registra y encola assets SOLO en páginas de Simple Panel.
 	 *
 	 * @param string $hook_suffix El hook de la página actual.
 	 */
@@ -121,32 +121,40 @@ final class AdminLoader {
 
 		// Bootstrap 5.3 CSS (CDN con integridad verificada).
 		wp_enqueue_style(
-			'simplepress-bootstrap',
-			'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css',
+			'simple-panel-bootstrap',
+			SIMPLE_PANEL_URL . 'assets/vendor/bootstrap/bootstrap.min.css',
 			[],
 			'5.3.3'
 		);
 
 		// Bootstrap Icons.
 		wp_enqueue_style(
-			'simplepress-bootstrap-icons',
-			'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css',
+			'simple-panel-bootstrap-icons',
+			SIMPLE_PANEL_URL . 'assets/vendor/bootstrap-icons/bootstrap-icons.min.css',
 			[],
 			'1.11.3'
 		);
 
-		// CSS propio de SimplePress.
+		// Fuentes (Inter, Playfair Display) alojadas localmente.
 		wp_enqueue_style(
-			'simplepress',
-			SIMPLEPRESS_URL . 'assets/css/simplepress.css',
-			[ 'simplepress-bootstrap', 'simplepress-bootstrap-icons' ],
-			SIMPLEPRESS_VERSION
+			'simple-panel-fonts',
+			SIMPLE_PANEL_URL . 'assets/vendor/fonts/fonts.css',
+			[],
+			SIMPLE_PANEL_VERSION
+		);
+
+		// CSS propio de Simple Panel.
+		wp_enqueue_style(
+			'simple-panel',
+			SIMPLE_PANEL_URL . 'assets/css/simple-panel.css',
+			[ 'simple-panel-bootstrap', 'simple-panel-bootstrap-icons', 'simple-panel-fonts' ],
+			SIMPLE_PANEL_VERSION
 		);
 
 		// Bootstrap JS (solo bundle, sin Popper separado).
 		wp_enqueue_script(
-			'simplepress-bootstrap',
-			'https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js',
+			'simple-panel-bootstrap',
+			SIMPLE_PANEL_URL . 'assets/vendor/bootstrap/bootstrap.bundle.min.js',
 			[],
 			'5.3.3',
 			true
@@ -154,8 +162,8 @@ final class AdminLoader {
 
 		// Alpine.js (defer).
 		wp_enqueue_script(
-			'simplepress-alpine',
-			'https://cdn.jsdelivr.net/npm/alpinejs@3.14.1/dist/cdn.min.js',
+			'simple-panel-alpine',
+			SIMPLE_PANEL_URL . 'assets/vendor/alpine/alpine.min.js',
 			[],
 			'3.14.1',
 			true
@@ -165,37 +173,37 @@ final class AdminLoader {
 		$section = sanitize_key( $_GET['section'] ?? 'dashboard' );
 		if ( $section === 'dashboard' || $section === '' ) {
 			wp_enqueue_script(
-				'simplepress-chartjs',
-				'https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js',
+				'simple-panel-chartjs',
+				SIMPLE_PANEL_URL . 'assets/vendor/chartjs/chart.umd.min.js',
 				[],
 				'4.4.3',
 				true
 			);
 		}
 
-		// JS propio de SimplePress.
+		// JS propio de Simple Panel.
 		wp_enqueue_script(
-			'simplepress',
-			SIMPLEPRESS_URL . 'assets/js/simplepress.js',
-			[ 'simplepress-bootstrap', 'simplepress-alpine' ],
-			SIMPLEPRESS_VERSION,
+			'simple-panel',
+			SIMPLE_PANEL_URL . 'assets/js/simple-panel.js',
+			[ 'simple-panel-bootstrap', 'simple-panel-alpine' ],
+			SIMPLE_PANEL_VERSION,
 			true
 		);
 
 		// Pasar datos al JS.
 		wp_localize_script(
-			'simplepress',
-			'SimplePressData',
+			'simple-panel',
+			'SimplePanelData',
 			[
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'simplepress_ajax' ),
+				'nonce'   => wp_create_nonce( 'simple_panel_ajax' ),
 				'siteUrl' => get_site_url(),
 				'adminUrl' => admin_url(),
 				'i18n'    => [
-					'confirmDelete'   => __( '¿Eliminar este elemento?', 'simplepress' ),
-					'confirmDuplicate' => __( '¿Duplicar este elemento?', 'simplepress' ),
-					'saving'          => __( 'Guardando…', 'simplepress' ),
-					'saved'           => __( 'Guardado correctamente.', 'simplepress' ),
+					'confirmDelete'   => __( '¿Eliminar este elemento?', 'simple-panel' ),
+					'confirmDuplicate' => __( '¿Duplicar este elemento?', 'simple-panel' ),
+					'saving'          => __( 'Guardando…', 'simple-panel' ),
+					'saved'           => __( 'Guardado correctamente.', 'simple-panel' ),
 				],
 			]
 		);
@@ -204,7 +212,7 @@ final class AdminLoader {
 	// ─── Routing ─────────────────────────────────────────────────────────────
 
 	/**
-	 * Renderiza la página principal de SimplePress.
+	 * Renderiza la página principal de Simple Panel.
 	 * Actúa como front-controller enrutando a cada sección.
 	 */
 	public function render_page(): void {
@@ -213,7 +221,7 @@ final class AdminLoader {
 
 		// Verificar capacidad mínima.
 		if ( ! current_user_can( 'read' ) ) {
-			wp_die( esc_html__( 'No tienes permisos para acceder a esta página.', 'simplepress' ) );
+			wp_die( esc_html__( 'No tienes permisos para acceder a esta página.', 'simple-panel' ) );
 		}
 
 		// Obtener datos del controlador.
@@ -228,10 +236,10 @@ final class AdminLoader {
 		$sidebar_items  = $this->build_sidebar_items( $cpt_service );
 		$current_section = $section;
 		$current_action  = $action;
-		$page_title     = $view_data['page_title'] ?? __( 'SimplePress', 'simplepress' );
+		$page_title     = $view_data['page_title'] ?? __( 'Simple Panel', 'simple-panel' );
 		$data           = $view_data;
 
-		include SIMPLEPRESS_DIR . 'src/Views/layout.php';
+		include SIMPLE_PANEL_DIR . 'src/Views/layout.php';
 	}
 
 	/**
@@ -253,17 +261,17 @@ final class AdminLoader {
 		$base = [
 			[
 				'section' => 'dashboard',
-				'label'   => __( 'Inicio', 'simplepress' ),
+				'label'   => __( 'Inicio', 'simple-panel' ),
 				'icon'    => 'bi-house',
 			],
 			[
 				'section' => 'posts',
-				'label'   => __( 'Publicaciones', 'simplepress' ),
+				'label'   => __( 'Publicaciones', 'simple-panel' ),
 				'icon'    => 'bi-file-text',
 			],
 			[
 				'section' => 'pages',
-				'label'   => __( 'Páginas', 'simplepress' ),
+				'label'   => __( 'Páginas', 'simple-panel' ),
 				'icon'    => 'bi-file-earmark',
 			],
 		];
@@ -281,12 +289,12 @@ final class AdminLoader {
 
 		$base[] = [
 			'section' => 'site-info',
-			'label'   => __( 'Info del sitio', 'simplepress' ),
+			'label'   => __( 'Info del sitio', 'simple-panel' ),
 			'icon'    => 'bi-building',
 		];
 		$base[] = [
 			'section' => 'settings',
-			'label'   => __( 'Configuración', 'simplepress' ),
+			'label'   => __( 'Configuración', 'simple-panel' ),
 			'icon'    => 'bi-gear',
 		];
 
@@ -295,13 +303,13 @@ final class AdminLoader {
 		 *
 		 * @param array $items Lista de ítems.
 		 */
-		return apply_filters( 'simplepress_sidebar_items', $base );
+		return apply_filters( 'simple_panel_sidebar_items', $base );
 	}
 
 	// ─── Redirects ───────────────────────────────────────────────────────────
 
 	/**
-	 * Redirige a los usuarios con SimplePress habilitado al dashboard del plugin.
+	 * Redirige a los usuarios con Simple Panel habilitado al dashboard del plugin.
 	 */
 	public function handle_redirects(): void {
 		if ( ! is_admin() || wp_doing_ajax() ) {
@@ -314,7 +322,7 @@ final class AdminLoader {
 		}
 
 		// Obtener roles habilitados.
-		$enabled_roles = (array) get_option( 'simplepress_enabled_roles', [ 'administrator' ] );
+		$enabled_roles = (array) get_option( 'simple_panel_enabled_roles', [ 'administrator' ] );
 		$user_roles    = (array) $user->roles;
 
 		if ( empty( array_intersect( $user_roles, $enabled_roles ) ) ) {
@@ -323,7 +331,7 @@ final class AdminLoader {
 
 		global $pagenow;
 
-		// Redirigir index.php al dashboard de SimplePress, a menos que se solicite el clásico.
+		// Redirigir index.php al dashboard de Simple Panel, a menos que se solicite el clásico.
 		if ( $pagenow === 'index.php' && ! isset( $_GET['sp_classic'] ) ) {
 			wp_safe_redirect( admin_url( 'admin.php?page=' . self::PAGE_SLUG ) );
 			exit;
@@ -333,17 +341,17 @@ final class AdminLoader {
 	// ─── Form Submissions ────────────────────────────────────────────────────
 
 	/**
-	 * Procesa los envíos de formularios POST de SimplePress.
+	 * Procesa los envíos de formularios POST de Simple Panel.
 	 */
 	public function handle_form_submissions(): void {
 		if (
-			! isset( $_POST['simplepress_action'] ) ||
+			! isset( $_POST['simple_panel_action'] ) ||
 			! wp_doing_ajax() === false
 		) {
 			return;
 		}
 
-		$action = sanitize_key( $_POST['simplepress_action'] );
+		$action = sanitize_key( $_POST['simple_panel_action'] );
 
 		// Despachar al controlador correspondiente.
 		match ( $action ) {
@@ -357,35 +365,35 @@ final class AdminLoader {
 	// ─── Editor de Bloques (Gutenberg) ───────────────────────────────────────
 
 	/**
-	 * Inyecta CSS en el editor de bloques (post.php) para usuarios de SimplePress.
+	 * Inyecta CSS en el editor de bloques (post.php) para usuarios de Simple Panel.
 	 * Oculta la UI nativa de WordPress y los paneles avanzados no deseados.
 	 */
 	public function inject_editor_styles(): void {
-		if ( ! $this->is_simplepress_editor_page() ) {
+		if ( ! $this->is_simple_panel_editor_page() ) {
 			return;
 		}
 
 		$css = $this->get_editor_overlay_css();
-		echo '<style id="simplepress-editor-overlay">' . $css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
+		echo '<style id="simple-panel-editor-overlay">' . $css . '</style>'; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped
 	}
 
 	/**
-	 * Inyecta JS en el editor de bloques para añadir la barra de navegación de SimplePress.
+	 * Inyecta JS en el editor de bloques para añadir la barra de navegación de Simple Panel.
 	 */
 	public function inject_editor_scripts(): void {
-		if ( ! $this->is_simplepress_editor_page() ) {
+		if ( ! $this->is_simple_panel_editor_page() ) {
 			return;
 		}
 
 		$back_url    = esc_url( admin_url( 'admin.php?page=' . self::PAGE_SLUG . '&section=posts' ) );
-		$plugin_url  = esc_url( SIMPLEPRESS_URL );
-		$back_label  = esc_js( __( 'Volver a publicaciones', 'simplepress' ) );
-		$save_label  = esc_js( __( 'Guardar', 'simplepress' ) );
-		$preview_label = esc_js( __( 'Ver', 'simplepress' ) );
+		$plugin_url  = esc_url( SIMPLE_PANEL_URL );
+		$back_label  = esc_js( __( 'Volver a publicaciones', 'simple-panel' ) );
+		$save_label  = esc_js( __( 'Guardar', 'simple-panel' ) );
+		$preview_label = esc_js( __( 'Ver', 'simple-panel' ) );
 
 		echo "<script>
 		document.addEventListener('DOMContentLoaded', function() {
-			// Inyectar barra de navegación de SimplePress.
+			// Inyectar barra de navegación de Simple Panel.
 			var nav = document.createElement('div');
 			nav.id = 'sp-editor-nav';
 			nav.innerHTML = `
@@ -394,7 +402,7 @@ final class AdminLoader {
 						<i class=\"bi bi-arrow-left\"></i> {$back_label}
 					</a>
 					<div class=\"sp-editor-brand\">
-						<span>SimplePress</span>
+						<span>Simple Panel</span>
 					</div>
 				</div>
 			`;
@@ -403,16 +411,16 @@ final class AdminLoader {
 			// Cargar Bootstrap Icons en el editor.
 			var link = document.createElement('link');
 			link.rel = 'stylesheet';
-			link.href = 'https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css';
+			link.href = '{$plugin_url}assets/vendor/bootstrap-icons/bootstrap-icons.min.css';
 			document.head.appendChild(link);
 		});
 		</script>";
 	}
 
 	/**
-	 * Verifica si estamos en el editor de bloques con SimplePress activo.
+	 * Verifica si estamos en el editor de bloques con Simple Panel activo.
 	 */
-	private function is_simplepress_editor_page(): bool {
+	private function is_simple_panel_editor_page(): bool {
 		global $pagenow;
 
 		if ( ! in_array( $pagenow, [ 'post.php', 'post-new.php' ], true ) ) {
@@ -424,7 +432,7 @@ final class AdminLoader {
 			return false;
 		}
 
-		$enabled_roles = (array) get_option( 'simplepress_enabled_roles', [ 'administrator' ] );
+		$enabled_roles = (array) get_option( 'simple_panel_enabled_roles', [ 'administrator' ] );
 		$user_roles    = (array) $user->roles;
 
 		return ! empty( array_intersect( $user_roles, $enabled_roles ) );
@@ -468,7 +476,7 @@ final class AdminLoader {
 			.components-panel__body:has(.editor-post-excerpt),
 			.components-panel__body:has(.editor-post-slug) { display: none !important; }
 
-			/* Barra de navegación SimplePress */
+			/* Barra de navegación Simple Panel */
 			#sp-editor-nav {
 				position: fixed;
 				top: 0; left: 0; right: 0;
@@ -513,20 +521,20 @@ final class AdminLoader {
 	// ─── Admin Bar ───────────────────────────────────────────────────────────
 
 	/**
-	 * Oculta la admin bar para usuarios de SimplePress (en páginas del plugin).
+	 * Oculta la admin bar para usuarios de Simple Panel (en páginas del plugin).
 	 */
 	public function maybe_remove_admin_bar(): void {
 		global $pagenow;
 
-		// Solo afecta en las páginas de SimplePress o en post.php con overlay.
+		// Solo afecta en las páginas de Simple Panel o en post.php con overlay.
 		$is_sp_page     = isset( $_GET['page'] ) && $_GET['page'] === self::PAGE_SLUG;
-		$is_editor_page = $this->is_simplepress_editor_page();
+		$is_editor_page = $this->is_simple_panel_editor_page();
 
 		if ( ! $is_sp_page && ! $is_editor_page ) {
 			return;
 		}
 
-		// No modificar la admin bar en páginas de SimplePress (ya está oculta en el editor).
+		// No modificar la admin bar en páginas de Simple Panel (ya está oculta en el editor).
 	}
 
 	/**
@@ -544,27 +552,27 @@ final class AdminLoader {
 	}
 
 	/**
-	 * Añade un enlace a SimplePress en la admin bar de WP (para acceso rápido).
+	 * Añade un enlace a Simple Panel en la admin bar de WP (para acceso rápido).
 	 *
 	 * @param \WP_Admin_Bar $admin_bar Objeto admin bar.
 	 */
-	public function add_simplepress_admin_bar_link( \WP_Admin_Bar $admin_bar ): void {
+	public function add_simple_panel_admin_bar_link( \WP_Admin_Bar $admin_bar ): void {
 		$user = wp_get_current_user();
 		if ( ! $user->ID ) {
 			return;
 		}
 
-		$enabled_roles = (array) get_option( 'simplepress_enabled_roles', [ 'administrator' ] );
+		$enabled_roles = (array) get_option( 'simple_panel_enabled_roles', [ 'administrator' ] );
 		if ( empty( array_intersect( (array) $user->roles, $enabled_roles ) ) ) {
 			return;
 		}
 
 		$admin_bar->add_node(
 			[
-				'id'    => 'simplepress',
-				'title' => '✦ SimplePress',
+				'id'    => 'simple-panel',
+				'title' => '✦ Simple Panel',
 				'href'  => admin_url( 'admin.php?page=' . self::PAGE_SLUG ),
-				'meta'  => [ 'title' => __( 'Ir a SimplePress Admin', 'simplepress' ) ],
+				'meta'  => [ 'title' => __( 'Ir a Simple Panel', 'simple-panel' ) ],
 			]
 		);
 	}
